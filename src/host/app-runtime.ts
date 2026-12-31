@@ -20,7 +20,7 @@ import type { CredentialPort, ProviderPort } from '../core/ports.js';
 import { getProviderPreset } from '../shared/provider-presets.js';
 import type { GenericMultiProtocolProvider } from '../core/provider/index.js';
 import type { ExecutionGate} from '../core/security/index.js';
-import { disposeWin32HandleWorker, evaluatePath, isProhibitedGrantRoot, safeReadFileWithHandle, type PathPolicyConfig } from '../core/security/index.js';
+import { evaluatePath, isProhibitedGrantRoot, releaseWin32HandleWorker, retainWin32HandleWorker, safeReadFileWithHandle, type PathPolicyConfig } from '../core/security/index.js';
 import type { SessionService, TimeTravelPorts } from '../core/session-service.js';
 import { proposeBtwHandback } from '../core/session/btw-session.js';
 import type { ConfirmMultiFacetTimeTravelInput, MultiFacetTimeTravelInput, RewriteSessionMessageInput,
@@ -408,6 +408,7 @@ export class HostAppRuntime {
   private readonly catalog: ProviderCatalogService;
   private readonly timeTravelPorts: TimeTravelPorts;
   private readonly schedules: ScheduleAndStickerRunner;
+  private win32WorkerRetained = false;
 
   private constructor(params: {
     kind: 'desktop' | 'cli';
@@ -544,6 +545,8 @@ export class HostAppRuntime {
       this.startPersonalScheduleLoop();
     }
     void this.refreshKnownSecrets();
+    retainWin32HandleWorker();
+    this.win32WorkerRetained = true;
   }
 
   async refreshKnownSecrets(): Promise<void> {
@@ -1399,7 +1402,10 @@ export class HostAppRuntime {
     } catch (error) {
       console.warn('[runtime] Failed to flush stopped turns at shutdown', error);
     }
-    disposeWin32HandleWorker();
+    if (this.win32WorkerRetained) {
+      this.win32WorkerRetained = false;
+      releaseWin32HandleWorker();
+    }
     this.clearTrackedSecretsFn();
     try {
       this.storage.close();

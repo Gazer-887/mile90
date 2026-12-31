@@ -23,12 +23,24 @@ function recheck() {
   assertBuiltDesktop(rootDir, locked);
 }
 
-// electron-builder 收集 extraResources 前必须存在真实沙箱启动器、凭证录入窗口。
-// 仅当仓库带有凭证录入窗口源码时，才编译并校验该原生产物（裁剪仓没有这项能力）。
+// electron-builder 收集 extraResources 前必须存在真实沙箱启动器、句柄守护程序与凭证录入窗口。
+// 仅当仓库带有对应原生源码时，才动态加载并校验该原生产物（裁剪/最小测试仓没有这些源码）。
+const handleGuardSource = path.join(rootDir, 'resources', 'handle-guard', 'handle-guard.cs');
+const handleGuardBuilder = path.join(__dirname, 'build-handle-guard.mjs');
+let handleGuardRequired = false;
 const vaultPromptSource = path.join(rootDir, 'resources', 'vault-prompt', 'vault-prompt.cs');
 const vaultPromptBuilder = path.join(__dirname, 'build-vault-prompt.mjs');
 let vaultPromptRequired = false;
 ensureSandboxHelperBuilt();
+if (fs.existsSync(handleGuardSource)) {
+  if (!fs.existsSync(handleGuardBuilder)) {
+    console.error(`[dist] Missing handle guard builder: ${handleGuardBuilder}`);
+    process.exit(1);
+  }
+  const { ensureHandleGuardBuilt } = await import(pathToFileURL(handleGuardBuilder).href);
+  ensureHandleGuardBuilt();
+  handleGuardRequired = true;
+}
 if (fs.existsSync(vaultPromptSource)) {
   if (!fs.existsSync(vaultPromptBuilder)) {
     console.error(`[dist] Missing vault prompt builder: ${vaultPromptBuilder}`);
@@ -55,6 +67,9 @@ if (process.platform === 'win32') {
     path.join(rootDir, 'build', 'cli', 'm90.exe'),
     path.join(rootDir, 'build', 'cli', 'mile90.exe'),
   );
+  if (handleGuardRequired) {
+    requiredDistArtifacts.push(path.join(rootDir, 'build', 'handle-guard', 'jsll-handle-guard.exe'));
+  }
   if (vaultPromptRequired) {
     requiredDistArtifacts.push(path.join(rootDir, 'build', 'vault-prompt', 'jsll-vault-prompt.exe'));
   }

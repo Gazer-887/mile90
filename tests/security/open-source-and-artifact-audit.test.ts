@@ -226,6 +226,7 @@ function createArtifactFixture(options: {
   copyRealOrSkip('node_modules/electron/dist/dxil.dll', 'dxil.dll', true);
   copyRealOrSkip('node_modules/electron/dist/vulkan-1.dll', 'vulkan-1.dll', true);
   writeFile(root, 'resources/sandbox/jsll-sandbox-exec.exe', Buffer.from('MZ-sbx'));
+  writeFile(root, 'resources/handle-guard/jsll-handle-guard.exe', Buffer.from('MZ-hg'));
   writeFile(root, 'resources/vault-prompt/jsll-vault-prompt.exe', Buffer.from('MZ-vp'));
   copyRealOrSkip(
     'node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe',

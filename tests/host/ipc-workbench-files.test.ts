@@ -12,6 +12,14 @@ import type { FileChange, RunEvent, WorkbenchFileContent, WorkbenchImportProgres
 import { createEmptyWorkbenchLayout } from '../../src/shared/workbench-window.js';
 import { createCoordinatorSession, createIpcTestHarness, waitFor } from './ipc-test-harness.js';
 
+function formatIpcFailure(label: string, envelope: IpcEnvelope<unknown>): string {
+  if (envelope.ok) return `${label}: ok`;
+  const redactedMsg = envelope.error.message
+    .replace(/[A-Za-z]:\\[^\s"'<>|]+/g, '<win-path>')
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [REDACTED]');
+  return `${label} 失败（code=${envelope.error.code}, message=${redactedMsg}）`;
+}
+
 test('工作台文件 IPC 保留脱敏预览、原文保存及会话改动', async () => {
   const h = createIpcTestHarness();
   const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'jsll-workbench-files-ipc-'));
@@ -60,7 +68,7 @@ test('工作台文件 IPC 保留脱敏预览、原文保存及会话改动', asy
     const saved = await h.invoke<FileChange>(IPC_CHANNELS.WORKBENCH_WRITE_FILE, {
       ...input, expectedBeforeHash: raw.data.sha256, content: updated,
     });
-    assert.ok(saved.ok);
+    assert.ok(saved.ok, formatIpcFailure('WORKBENCH_WRITE_FILE(preview/raw)', saved));
     assert.equal(fs.readFileSync(target, 'utf8'), updated);
     assert.equal(saved.data.beforeHash, raw.data.sha256);
     const listed = await diff();
@@ -116,7 +124,7 @@ test.each([false, true])('手工文件改动经 IPC 发布持久通知（其他�
       const saved = await h.invoke<FileChange>(IPC_CHANNELS.WORKBENCH_WRITE_FILE, {
         ...input, content: savedText, expectedBeforeHash: raw.data.sha256,
       });
-      assert.ok(saved.ok);
+      assert.ok(saved.ok, formatIpcFailure(`WORKBENCH_WRITE_FILE(holdLease=${String(holdLease)})`, saved));
       assert.equal(fs.readFileSync(file, 'utf8'), savedText);
       assert.deepEqual(storage.listFileChanges(sessionId), [saved.data]);
       assert.equal(storage.getTurn(saved.data.turnId)?.status, 'completed');
@@ -143,7 +151,7 @@ test.each([false, true])('手工文件改动经 IPC 发布持久通知（其他�
       assert.ok(ref);
       service.recordFileSnapshot({ ...ref, changeId: saved.data.id });
       const restored = await h.invoke<FileChange>(IPC_CHANNELS.WORKBENCH_RESTORE_CHANGE, { sessionId, changeId: saved.data.id });
-      assert.ok(restored.ok);
+      assert.ok(restored.ok, formatIpcFailure(`WORKBENCH_RESTORE_CHANGE(holdLease=${String(holdLease)})`, restored));
       assert.equal(fs.readFileSync(file, 'utf8'), original);
       assert.equal(restored.data.turnId, saved.data.turnId);
       assert.deepEqual(persisted().map(event => event.payload.fileChange), [saved.data, restored.data]);

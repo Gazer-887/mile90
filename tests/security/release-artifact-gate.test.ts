@@ -163,6 +163,7 @@ function populateCompliantUnpackedDir(repoRoot: string, unpackedDir: string): vo
     copyRealOrSkip(repoRoot, unpackedDir, `node_modules/electron/dist/${dll}`, dll, true);
   }
   writeFile(unpackedDir, 'resources/sandbox/jsll-sandbox-exec.exe', Buffer.from('MZ-sbx'));
+  writeFile(unpackedDir, 'resources/handle-guard/jsll-handle-guard.exe', Buffer.from('MZ-hg'));
   writeFile(unpackedDir, 'resources/vault-prompt/jsll-vault-prompt.exe', Buffer.from('MZ-vp'));
   copyRealOrSkip(
     repoRoot,

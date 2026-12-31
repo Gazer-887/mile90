@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, test } from 'vitest';
-import { disposeWin32HandleWorker } from '../../src/core/security/index.js';
+import { disposeWin32HandleWorker, resolveHandleGuardExecutable } from '../../src/core/security/index.js';
 import { createIsolatedTestContext } from '../core/test-helpers.js';
 
 afterAll(() => {
@@ -72,6 +72,10 @@ test.skipIf(process.platform !== 'win32')('CLI 顶层 await 场景：仅剩 win3
 
     const outDir = path.join(ctx.rootDir, 'compiled-security');
     compileSecurityModules(outDir);
+    const guardExe = resolveHandleGuardExecutable();
+    const stagedGuardDir = path.join(outDir, 'build', 'handle-guard');
+    fs.mkdirSync(stagedGuardDir, { recursive: true });
+    fs.copyFileSync(guardExe, path.join(stagedGuardDir, 'jsll-handle-guard.exe'));
 
     const spawnRes = spawnSync(
       process.execPath,

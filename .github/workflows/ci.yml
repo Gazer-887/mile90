@@ -49,6 +49,7 @@ jobs:
           tests/host/time-travel-ipc.test.ts
           tests/security/b6-redteam-audit.test.ts
           tests/security/path-guard.test.ts
+          tests/security/win32-handle-guard-lifecycle.test.ts
           tests/renderer-runtime/provider-form-fields.test.tsx
           tests/renderer-runtime/provider-route-b.test.tsx
           tests/renderer-runtime/b2-p3-provider-multi-instance-ui.test.tsx

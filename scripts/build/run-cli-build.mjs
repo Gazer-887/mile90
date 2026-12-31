@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureSandboxHelperBuilt } from './build-sandbox-helper.mjs';
+import { ensureHandleGuardBuilt } from './build-handle-guard.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..', '..');
 
-// 原生沙箱启动器与 CLI 产物一样，必须在收集前就位；非 Windows 平台由构建脚本跳过。
+// 原生沙箱启动器与句柄守护程序必须在收集前就位；非 Windows 平台由构建脚本跳过。
 ensureSandboxHelperBuilt();
+ensureHandleGuardBuilt();
 
 const cliEntry = path.join(rootDir, 'src', 'cli', 'bin.ts');
 if (!fs.existsSync(cliEntry)) {

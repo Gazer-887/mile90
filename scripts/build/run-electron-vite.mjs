@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureVaultPromptBuilt } from './build-vault-prompt.mjs';
 import { ensureSandboxHelperBuilt } from './build-sandbox-helper.mjs';
+import { ensureHandleGuardBuilt } from './build-handle-guard.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..', '..');
@@ -66,8 +67,9 @@ if (res.status !== 0) {
 }
 
 if (mode === 'build') {
-  // 打包收集 extraResources 前必须先编译好 Windows 原生沙箱启动器。
+  // 打包收集 extraResources 前必须先编译好 Windows 原生沙箱启动器、句柄守护程序与凭证录入窗。
   ensureSandboxHelperBuilt();
+  ensureHandleGuardBuilt();
   ensureVaultPromptBuilt();
   const expectedOutputs = [
     'out/main/index.js',

@@ -499,6 +499,10 @@ export function buildBaseline({
         provenance: 'First-party C# sandbox launcher compiled from resources/sandbox/ during build; verified per build via full fileManifest.',
       },
       {
+        path: 'resources/handle-guard/jsll-handle-guard.exe',
+        provenance: 'First-party C# Win32 file-handle guard worker compiled from resources/handle-guard/ during build; verified per build via full fileManifest.',
+      },
+      {
         path: 'resources/vault-prompt/jsll-vault-prompt.exe',
         provenance: 'First-party C# credential prompt compiled from resources/vault-prompt/ during build; verified per build via full fileManifest.',
       },

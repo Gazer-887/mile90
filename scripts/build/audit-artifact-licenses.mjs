@@ -45,6 +45,7 @@ export const ARTIFACT_BINARY_REGISTRY = [
   { id: 'nsis-uninstaller', pattern: /^Uninstall 九十里路\.exe$/, component: 'NSIS Uninstaller Stub', license: 'Zlib', firstPartyOrDerived: true, noticeFiles: ['LICENSE'] },
   { id: 'cli-m90', pattern: /^(?:m90|mile90)\.exe$/, component: '九十里路 CLI 启动器', license: 'Apache-2.0', firstPartyOrDerived: true, noticeFiles: ['LICENSE'] },
   { id: 'sandbox-helper', pattern: /^resources\/sandbox\/jsll-sandbox-exec\.exe$/, component: '九十里路沙箱辅助程序', license: 'Apache-2.0', firstPartyOrDerived: true, noticeFiles: ['LICENSE'] },
+  { id: 'handle-guard-helper', pattern: /^resources\/handle-guard\/jsll-handle-guard\.exe$/, component: '九十里路原生文件句柄守护程序', license: 'Apache-2.0', firstPartyOrDerived: true, noticeFiles: ['LICENSE'] },
   { id: 'vault-prompt-helper', pattern: /^resources\/vault-prompt\/jsll-vault-prompt\.exe$/, component: '九十里路原生凭证录入窗', license: 'Apache-2.0', firstPartyOrDerived: true, noticeFiles: ['LICENSE'] },
   { id: 'electron-dx', pattern: /^(?:d3dcompiler_47|dxcompiler|dxil|vk_swiftshader|vulkan-1)\.dll$/, component: 'Chromium / ANGLE / DirectX / SwiftShader', license: 'BSD-3-Clause / Apache-2.0 / LLVM-exception', noticeFiles: ['LICENSES.chromium.html'] },
   {

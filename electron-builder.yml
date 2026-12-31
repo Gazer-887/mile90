@@ -74,6 +74,8 @@ extraResources:
       - "manifest.json"
   - from: build/sandbox/jsll-sandbox-exec.exe
     to: sandbox/jsll-sandbox-exec.exe
+  - from: build/handle-guard/jsll-handle-guard.exe
+    to: handle-guard/jsll-handle-guard.exe
   - from: build/vault-prompt/jsll-vault-prompt.exe
     to: vault-prompt/jsll-vault-prompt.exe
 win:
