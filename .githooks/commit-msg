@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# 校验提交信息首行：禁止危险占位符，且必须附带 [来源: ...] 标记。
+MSG_FILE="$1"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "[commit-msg] 未找到提交信息文件" >&2
+  exit 1
+fi
+
+FIRST_LINE=$(grep -vE '^\s*(#|$)' "$MSG_FILE" | head -n 1 | tr -d '\r')
+if [ -z "$FIRST_LINE" ]; then
+  echo "[commit-msg] 提交信息首行不能为空" >&2
+  exit 1
+fi
+
+if printf '%s\n' "$FIRST_LINE" | grep -qiE '\b(WIP|TODO|FIXME|TBD|PLACEHOLDER|TMP|XXX)\b|\[来源:\s*\.\.\.\]'; then
+  echo "[commit-msg] 拒绝提交：首行包含未清理的占位符（$FIRST_LINE）" >&2
+  exit 1
+fi
+
+if ! printf '%s\n' "$FIRST_LINE" | grep -qE '\[来源:[[:space:]]*[^][:space:]][^]]*\]'; then
+  echo "[commit-msg] 拒绝提交：首行必须包含 [来源: <载体·人格>] 标记，例如 [来源: ExampleTool·ExamplePersona]" >&2
+  exit 1
+fi
+
+exit 0

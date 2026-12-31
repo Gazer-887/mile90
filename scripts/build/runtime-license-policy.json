@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "policyId": "mile90-electron-runtime-route-a-v1",
+  "title": "Mile90 Layered Third-Party & Electron Standard Runtime License Policy (Route A)",
+  "approvedBy": "Gazer-887",
+  "approvedDate": "2026-12-31",
+  "scope": "Project-only runtime license policy for Mile90 (Jiushililu). Does NOT grant general permission to add GPL/AGPL/LGPL/SSPL dependencies.",
+  "layers": {
+    "projectOwnSource": "Apache-2.0",
+    "directAndNpmProductionDependencies": "permissive-only (0 GPL/AGPL/LGPL/SSPL/UNKNOWN; MPL-2.0 dev-only)",
+    "electronStandardRuntime": "approved-scoped-exception",
+    "optionalUserDownloads": "individually-verified (trycua/cua MIT, SenseVoiceSmall FunASR v1.1, Silero VAD MIT)",
+    "publicBinaryDistribution": "requires-artifact-audit-and-external-lgpl-obligations"
+  },
+  "runtime": {
+    "electronVersion": "44.9.3",
+    "chromiumVersion": "152.0.7977.167",
+    "nodeVersion": "24.22.0",
+    "platform": "win32",
+    "arch": "x64",
+    "electronArchiveFile": "electron-v44.9.3-win32-x64.zip",
+    "electronArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+    "trustedBinariesManifest": "scripts/build/trusted-native-binaries.json",
+    "approvedLgplBinaries": [
+      {
+        "id": "electron-ffmpeg",
+        "relativePath": "ffmpeg.dll",
+        "component": "Chromium FFmpeg (dynamically linked, non-GPL Chromium build)",
+        "license": "LGPL-2.1-or-later",
+        "expectedSize": 3113472,
+        "expectedSha256": "1f8549b6788a643ec122cffb3016cce4bf194e07ff81ec327fc8aef6231809d6",
+        "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+        "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+        "chromiumProductTitle": "ffmpeg",
+        "chromiumHomepagePattern": "ffmpeg\\.org",
+        "dynamicLinking": true,
+        "upstreamReleaseUrl": "https://github.com/electron/electron/releases/tag/v44.9.3",
+        "chromiumTagUrl": "https://chromium.googlesource.com/chromium/src.git/+/refs/tags/152.0.7977.167",
+        "buildProfile": "Standard official Electron non-GPL Chromium FFmpeg build (proprietary_codecs=false, ffmpeg_branding=Chromium)"
+      }
+    ]
+  },
+  "obligations": {
+    "localArtifactAutomated": [
+      "LICENSES.chromium.html must structurally contain exactly one ffmpeg product section with FFmpeg attribution and full LGPL v2.1 text (Sections 0-16).",
+      "THIRD_PARTY_NOTICES.txt must disclose the layered policy, ffmpeg.dll (LGPL-2.1-or-later), dynamic replacement ability, and LGPL v2.1 Section 6 user modification/debugging rights.",
+      "Root LICENSE (Apache-2.0) and installer script must not prohibit user modification or reverse engineering for debugging modifications.",
+      "ffmpeg.dll must remain a dynamically linked shared library in the application root rather than statically merged into proprietary code."
+    ],
+    "publicBinaryDistributionPrerequisites": [
+      {
+        "id": "ffmpeg-corresponding-source",
+        "lgplSection": "LGPL-2.1 Section 4 & Section 6(a)/(b)/(d)",
+        "status": "PENDING_PUBLIC_BINARY_RELEASE",
+        "requirement": "Before publishing public Windows Setup/Portable binaries, accompany or host at the same distribution location the exact corresponding FFmpeg source code, Electron/Chromium patches, and build scripts matching Electron v44.9.3 / Chromium 152.0.7977.167 (or maintain a compliant written offer valid for at least 3 years)."
+      },
+      {
+        "id": "distribution-channel-terms-check",
+        "lgplSection": "LGPL-2.1 Section 6",
+        "status": "LOCAL_NSIS_VERIFIED_EXTERNAL_CHANNEL_PENDING",
+        "requirement": "Verify that any external distribution channel or release terms (GitHub Releases, download pages, package managers) do not add terms restricting user modification or reverse engineering for debugging."
+      },
+      {
+        "id": "chromium-omnibus-residual-review",
+        "lgplSection": "LGPL-2.1 Section 4/5/6",
+        "status": "TRACKED_DISCLOSED",
+        "requirement": "Electron/Chromium omnibus LICENSES.chromium.html also lists WebKit (Blink-inherited BSD + historical LGPL portions) and platform-conditional entries; before commercial or large-scale public binary distribution, verify upstream Electron/Chromium corresponding source archive covers all statically linked Blink/Chromium components."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx install-electron
+      - run: node scripts/check-bom.mjs --all
+      - run: node scripts/build/gen-third-party-notices.mjs --check
+      - run: node scripts/build/gen-model-reference.mjs --check
+      - run: node scripts/check-open-source.mjs
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run build:cli
+      - run: >-
+          npx vitest run
+          tests/provider/provider-presets-faces.test.ts
+          tests/model-config/model-runtime.test.ts
+          tests/security/open-source-and-artifact-audit.test.ts
+          tests/security/release-artifact-gate.test.ts
+          tests/build/gen-update-manifest.test.ts
+          tests/core/ace-3-eval-harness.test.ts
+          tests/core/b3-align-manifest-and-capabilities.test.ts
+          tests/tools/file-restore.test.ts
+          tests/core/time-travel.test.ts
+          tests/host/ipc-workbench-files.test.ts
+          tests/host/time-travel-ipc.test.ts
+          tests/security/b6-redteam-audit.test.ts
+          tests/security/path-guard.test.ts
+          tests/renderer-runtime/provider-form-fields.test.tsx
+          tests/renderer-runtime/provider-route-b.test.tsx
+          tests/renderer-runtime/b2-p3-provider-multi-instance-ui.test.tsx
+          tests/renderer-runtime/time-travel-drawer.test.tsx
+          tests/renderer-runtime/b2-r1-error-banner.test.tsx
+          tests/renderer-runtime/team-settings-regression.test.tsx
+          tests/renderer-runtime/settings-master-detail.test.tsx
+          tests/renderer-runtime/approval-origin-timeline.test.tsx
+          tests/renderer-runtime/g5-3d-local-input-predictor.test.tsx
+          --config vitest.config.ts

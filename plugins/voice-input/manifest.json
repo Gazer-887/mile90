@@ -1,0 +1,40 @@
+{
+  "id": "voice-input",
+  "name": "语音输入",
+  "version": "1.0.0",
+  "kind": "capability",
+  "slots": ["composer.toolbar", "settings.page"],
+  "uiSlots": [
+    {
+      "slot": "settings.page",
+      "id": "voice-model",
+      "title": "语音模型",
+      "uiKind": "action-checklist-panel",
+      "icon": "mic",
+      "invokeMethod": "status",
+      "executeMethod": "install",
+      "description": "查看并下载本地离线语音模型"
+    }
+  ],
+  "configSchema": [
+    {
+      "key": "language",
+      "type": "select",
+      "label": "识别语言",
+      "description": "默认自动检测语种；也可以固定为常用语言以提高稳定性。",
+      "options": [
+        { "value": "auto", "label": "自动检测" },
+        { "value": "zh", "label": "中文" },
+        { "value": "en", "label": "英语" },
+        { "value": "ja", "label": "日语" },
+        { "value": "ko", "label": "韩语" },
+        { "value": "yue", "label": "粤语" }
+      ],
+      "defaultValue": "auto"
+    }
+  ],
+  "entry": "index.mjs",
+  "icon": "mic",
+  "description": "本地离线语音转写，自动分段与添加标点",
+  "capabilities": ["voice-input"]
+}

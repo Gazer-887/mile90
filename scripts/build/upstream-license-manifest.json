@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "description": "Independently verified upstream license and notice truth hashes (LF-normalized UTF-8 SHA-256) used by both source and binary artifact license audits.",
+  "files": [
+    {
+      "id": "root-license",
+      "repoPath": "LICENSE",
+      "artifactPath": "LICENSE",
+      "component": "Mile90 / Jiushililu",
+      "license": "Apache-2.0",
+      "expectedLfSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "expectedLfLength": 11357,
+      "requiredPhrases": [
+        "Apache License",
+        "Version 2.0, January 2004",
+        "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+        "END OF TERMS AND CONDITIONS"
+      ]
+    },
+    {
+      "id": "root-notice",
+      "repoPath": "NOTICE",
+      "artifactPath": "NOTICE",
+      "component": "Mile90 / Jiushililu",
+      "license": "Apache-2.0",
+      "expectedLfSha256": "5619e2dde77608ef898d973b210503309131d62b4642b0245e5520426806a35c",
+      "expectedLfLength": 746,
+      "requiredPhrases": [
+        "九十里路",
+        "Mile90",
+        "THIRD_PARTY_NOTICES.txt",
+        "Apache License, Version 2.0"
+      ]
+    },
+    {
+      "id": "genui-license",
+      "repoPath": "src/shared/genui/LICENSE",
+      "artifactPath": "licenses/genui/LICENSE",
+      "component": "@changfenhuang/dsh-genui@0.15.0",
+      "license": "MIT",
+      "expectedLfSha256": "f4d265194e0824721af0592462a71fe750c04db3565c23c5d6c65fdee25fb4b0",
+      "expectedLfLength": 1069,
+      "requiredPhrases": [
+        "MIT License",
+        "Copyright (c) 2026 dsh-external",
+        "Permission is hereby granted, free of charge",
+        "THE SOFTWARE IS PROVIDED \"AS IS\""
+      ]
+    },
+    {
+      "id": "genui-notice",
+      "repoPath": "src/shared/genui/NOTICE.md",
+      "artifactPath": "licenses/genui/NOTICE.md",
+      "component": "@changfenhuang/dsh-genui@0.15.0 & cathrynlavery/diagram-design",
+      "license": "MIT",
+      "expectedLfSha256": "539dfeec084bedfeb9284794875415a3ec10bf708259895007ed88feb4fbe8b5",
+      "expectedLfLength": 940,
+      "requiredPhrases": [
+        "@changfenhuang/dsh-genui",
+        "v0.15.0",
+        "dsh-external",
+        "cathrynlavery/diagram-design",
+        "Copyright (c) 2025 Cathryn Lavery"
+      ]
+    },
+    {
+      "id": "cel-js-license",
+      "repoPath": "src/shared/model-config/vendor/cel-engine.LICENSE.txt",
+      "artifactPath": "licenses/cel-js/LICENSE.txt",
+      "component": "@marcbachmann/cel-js@8.0.0",
+      "license": "MIT",
+      "expectedLfSha256": "9865ab9abc9ced0083d1a8d53ed7574c996c8a4b00f1fb5fa254ea53bb98f563",
+      "expectedLfLength": 1372,
+      "requiredPhrases": [
+        "@marcbachmann/cel-js",
+        "Version: 8.0.0",
+        "Copyright (c) 2025 Marc Bachmann",
+        "Permission is hereby granted, free of charge"
+      ]
+    },
+    {
+      "id": "sherpa-onnx-license",
+      "repoPath": "plugins/voice-input/LICENSES/sherpa-onnx-LICENSE.txt",
+      "artifactPath": "resources/official-plugins/voice-input/LICENSES/sherpa-onnx-LICENSE.txt",
+      "component": "sherpa-onnx@1.13.8",
+      "license": "Apache-2.0",
+      "expectedLfSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "expectedLfLength": 11358,
+      "requiredPhrases": [
+        "Apache License",
+        "Version 2.0, January 2004",
+        "END OF TERMS AND CONDITIONS"
+      ]
+    },
+    {
+      "id": "onnxruntime-license",
+      "repoPath": "plugins/voice-input/LICENSES/onnxruntime-LICENSE.txt",
+      "artifactPath": "resources/official-plugins/voice-input/LICENSES/onnxruntime-LICENSE.txt",
+      "component": "Microsoft ONNX Runtime@1.28.2",
+      "license": "MIT",
+      "expectedLfSha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "expectedLfLength": 1073,
+      "requiredPhrases": [
+        "MIT License",
+        "Copyright (c) Microsoft Corporation",
+        "Permission is hereby granted, free of charge"
+      ]
+    },
+    {
+      "id": "onnxruntime-third-party-notices",
+      "repoPath": "plugins/voice-input/LICENSES/onnxruntime-ThirdPartyNotices.txt",
+      "artifactPath": "resources/official-plugins/voice-input/LICENSES/onnxruntime-ThirdPartyNotices.txt",
+      "component": "Microsoft ONNX Runtime@1.28.2 ThirdPartyNotices",
+      "license": "Multiple permissive notices",
+      "expectedLfSha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2",
+      "expectedLfLength": 325017,
+      "requiredPhrases": [
+        "THIRD PARTY SOFTWARE NOTICES"
+      ]
+    },
+    {
+      "id": "chromium-licenses-html",
+      "repoPath": "node_modules/electron/dist/LICENSES.chromium.html",
+      "artifactPath": "LICENSES.chromium.html",
+      "component": "Chromium 152.0.7977.167 third-party license omnibus (Electron 44.9.3)",
+      "license": "BSD-3-Clause and bundled third-party notices",
+      "expectedLfSha256": "3d545558e0d2fdcd036e0a9a652899da82044e871adaac660dde9649dc308479",
+      "expectedLfLength": 20116126,
+      "requiredPhrases": [
+        "<html",
+        "class=\"product\"",
+        "Chromium",
+        "ffmpeg"
+      ]
+    },
+    {
+      "id": "electron-license",
+      "repoPath": null,
+      "artifactPath": "LICENSE.electron.txt",
+      "component": "Electron@44.9.3",
+      "license": "MIT",
+      "expectedLfSha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "expectedLfLength": 1096,
+      "requiredPhrases": [
+        "Copyright (c) Electron contributors",
+        "Copyright (c) 2013-2020 GitHub Inc.",
+        "Permission is hereby granted, free of charge"
+      ]
+    }
+  ]
+}

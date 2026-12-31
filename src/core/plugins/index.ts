@@ -1,0 +1,78 @@
+export {
+  PluginManager,
+  type PluginActivateContext,
+  type PluginActiveAgentTool,
+  type PluginActiveBundle,
+  type PluginCredentialPort,
+  type PluginDeactivateListener,
+  type PluginDeactivateReason,
+  type PluginManagerOptions,
+  type PluginModule,
+  type PluginUiSlotEntry,
+} from './plugin-manager.js';
+export {
+  BUILTIN_PLUGIN_REVOCATIONS,
+  PLUGIN_HASH_VERSION,
+  PLUGIN_MARKET_REVOCATIONS_BY_SOURCE_STATE_KEY,
+  PLUGIN_MARKET_REVOCATIONS_STATE_KEY,
+  PLUGIN_REVOCATIONS_STATE_KEY,
+  PLUGIN_TRUST_STATE_KEY,
+  PluginTrustStore,
+  computePluginContentSha256,
+  hasGitPathSegment,
+  type PluginTrustStoreOptions,
+  type TrustEvaluation,
+} from './plugin-trust.js';
+export {
+  assertSafeVersionedPluginPaths,
+  ensureSafeVersionedPluginDirs,
+  withPluginLifecycleLock,
+  type SafeVersionedPluginPaths,
+} from './plugin-lifecycle-lock.js';
+export {
+  PLUGIN_SIGNING_CRED_PREFIX,
+  PLUGIN_SIGNING_PRIVATE_KEY_CRED_KEY,
+  PLUGIN_TRUSTED_SIGNERS_STATE_KEY,
+  PluginSigningStore,
+  computeKeyId,
+  generateEd25519Keypair,
+  isPluginSigningCredentialKey,
+  signContentSha256,
+  verifySignatureDocument,
+  type PluginSigningSecretStore,
+  type PluginSigningStoreOptions,
+  type SignatureVerifyResult,
+} from './pack-signing.js';
+export {
+  MAX_PACK_ENTRIES,
+  MAX_PACK_FILE_BYTES,
+  MAX_PACK_SINGLE_FILE_BYTES,
+  MAX_PACK_TOTAL_UNCOMPRESSED_BYTES,
+  MAX_PREVIEW_SNAPSHOT_TOTAL_BYTES,
+  clearPreviewSnapshotsForTest,
+  computePackEntriesSha256,
+  exportJsllPack,
+  getPreviewSnapshotStatsForTest,
+  inspectJsllPack,
+  inspectJsllPackMetadata,
+  installJsllPack,
+  uninstallUserPlugin,
+  type ExportJsllPackInput,
+  type InspectJsllPackInput,
+  type InstallJsllPackInput,
+  type UninstallUserPluginInput,
+} from './jsllpack.js';
+export {
+  LocalMarketplaceService,
+  PLUGIN_MARKET_SOURCES_STATE_KEY,
+  compareSemver,
+  type LocalMarketIndexDocument,
+  type LocalMarketIndexPackage,
+  type LocalMarketplaceServiceOptions,
+} from './local-marketplace.js';
+export {
+  DEFAULT_OFFICIAL_COPY_MAX_BYTES,
+  DEFAULT_OFFICIAL_COPY_MAX_ENTRIES,
+  OfficialPluginCatalogService,
+  type OfficialPluginCatalogServiceOptions,
+} from './official-catalog.js';

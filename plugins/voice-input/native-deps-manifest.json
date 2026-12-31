@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "lockfile": "plugins/voice-input/package-lock.json",
+  "packages": {
+    "sherpa-onnx-node": {
+      "version": "1.13.8",
+      "integrity": "sha512-MsDMBdhLFTZ1GwvcGSSQhnS7g/EA8OMH6IYysCVUOM7j8Icty9KRc0E6YT1A5fWBsZwRfKOeh88QC95aRvS8ag==",
+      "fileCount": 19,
+      "files": {
+        "README.md": {
+          "size": 343,
+          "sha256": "5706568eaac6a98ce8c7da76c5676086010b68254d0a0c307b742cb6357afb0b"
+        },
+        "addon-static-import.js": {
+          "size": 2208,
+          "sha256": "4e1cdabab1dc22ecff6882ea642aba56c6e03c543dd366e684ae5b853dd5f1b6"
+        },
+        "addon.js": {
+          "size": 2760,
+          "sha256": "ccdfdd81775611bb1b4de2f30fc22a987f9d6936b280c91b6a0c597e02f3c839"
+        },
+        "audio-tagg.js": {
+          "size": 1285,
+          "sha256": "4f38deacb6fd0dddc6adb717f54f515079a2bb8c7c077d45a4f59d7ed88664a5"
+        },
+        "keyword-spotter.js": {
+          "size": 1609,
+          "sha256": "de79f3c50dba37be650e8f3688f56cd1a6c400f1074d9034ed99f82941e74439"
+        },
+        "non-streaming-asr.js": {
+          "size": 4509,
+          "sha256": "768f5afe411e1f960c0e5c59d6bec8120520461704f2786fb110667ed3eeefea"
+        },
+        "non-streaming-speaker-diarization.js": {
+          "size": 1164,
+          "sha256": "ec2d8bae9365d6d1d6b43bb6ae31d641c7c7bce3cf31f1adb96cfed0d53b9233"
+        },
+        "non-streaming-speech-denoiser.js": {
+          "size": 993,
+          "sha256": "86b2562f53078f6bfa39895b77984e43556717de94cdf38b39cb9b4d0670ae52"
+        },
+        "non-streaming-tts.js": {
+          "size": 3166,
+          "sha256": "443a757bf1280d632e7dc67bac94446dcf7d12e4987579bcc906a3f2214e2b28"
+        },
+        "online-speech-denoiser.js": {
+          "size": 1286,
+          "sha256": "40c060d62e8080e4d37fbc4bce37273afaadd42ad19ff3f6ce35c008755b7eef"
+        },
+        "package.json": {
+          "size": 1676,
+          "sha256": "e93e192e89e06d62e45ba583600af3c2f87b01a58f1dff121906714f06d703aa"
+        },
+        "punctuation.js": {
+          "size": 1186,
+          "sha256": "723f7fd4920906418067ad5b63f1e5bdd12ccbce6f9af49c5dfc74e767bbaa2f"
+        },
+        "resampler.js": {
+          "size": 2216,
+          "sha256": "49f0eeaed2d256ad442e56a74182b3848dd276b96351a1adf9ff9a0928162dae"
+        },
+        "sherpa-onnx.js": {
+          "size": 2080,
+          "sha256": "120bb60c0f9042236573236abf44935c8403fa7e27cd6cbb3cbd08fe3900271a"
+        },
+        "speaker-identification.js": {
+          "size": 3912,
+          "sha256": "811ab1d07005c110593bbf3a3e17deeb6b1763b4f46f25c793554a41afa01aa2"
+        },
+        "spoken-language-identification.js": {
+          "size": 1120,
+          "sha256": "d7faace010316d0eb200e5afbef9fe3a6d2a2dbeab317c7f23fa2e685cb65a26"
+        },
+        "streaming-asr.js": {
+          "size": 4576,
+          "sha256": "e201af0cf90abbfdd6cb4336c2262d4d85142de09829f7f0f0efe546412d110a"
+        },
+        "types.js": {
+          "size": 22161,
+          "sha256": "76972285fa6459ac409047b08a723b18eb39f1eb04e65bc4c73e1d6e7fdfc526"
+        },
+        "vad.js": {
+          "size": 2971,
+          "sha256": "516759499cfd4479f6feaf8dd81452d8189c4909ad402923dd983fba71496c38"
+        }
+      }
+    },
+    "sherpa-onnx-win-x64": {
+      "version": "1.13.8",
+      "integrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "fileCount": 8,
+      "files": {
+        "README.md": {
+          "size": 97,
+          "sha256": "33cc04186235622d194a4bfe157e50dfa5f99079ceed97d19ace4cb54067d2ed"
+        },
+        "index.js": {
+          "size": 49,
+          "sha256": "b6db53e997183ee97dd3f565ac0caea4d98f8f8d931c22ba91e0986700f760bc"
+        },
+        "onnxruntime.dll": {
+          "size": 17799168,
+          "sha256": "7f66f939a881baf4f46a2216496798edf4a1429878b646d12674aa62f27d8a25"
+        },
+        "onnxruntime_providers_shared.dll": {
+          "size": 104960,
+          "sha256": "551d0e1fe4c227d8542314ba718d52f4379e0c7bfe729a37c59833a884e27b4d"
+        },
+        "package.json": {
+          "size": 1452,
+          "sha256": "c9350c0a65f5ea616ce2ae9233a7f405e9a68766a4d4b941a380b6b3dba451d8"
+        },
+        "sherpa-onnx-c-api.dll": {
+          "size": 4605952,
+          "sha256": "b0801cd8eeead83213c60b92cc004de6f3ac4cd4a9ac7c388c16b97c590f1e99"
+        },
+        "sherpa-onnx-cxx-api.dll": {
+          "size": 259584,
+          "sha256": "e709c46a63e4b84f3862aa0c843a804040b42ea054a398b420142f6c8e58ec77"
+        },
+        "sherpa-onnx.node": {
+          "size": 681984,
+          "sha256": "f5fd562bdc4bea167eee8ac981c6acd88c05cc8d2792b67d8951566818e293ca"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "sticker-pack",
+  "name": "表情包",
+  "version": "1.0.0",
+  "kind": "capability",
+  "entry": "index.mjs",
+  "icon": "smile",
+  "description": "从你指定的本地目录挑选表情包，支持离线检索与正文内联",
+  "capabilities": ["agent:tools"],
+  "agentTools": [
+    {
+      "name": "list_sticker_packs",
+      "description": "列出已配置的本地表情包分组目录及各分组表情数量",
+      "invokeMethod": "listStickerPacks",
+      "readOnly": true,
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "search_stickers",
+      "description": "按关键词检索本地表情包（基于分组名、文件名与标签），返回可用于正文内联的 ![label](jsll-sticker://pack/id) 标记",
+      "invokeMethod": "searchStickers",
+      "readOnly": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词（表情含义、情绪或分组名）"
+          },
+          "pack": {
+            "type": "string",
+            "description": "可选：限定表情包分组名"
+          },
+          "limit": {
+            "type": "number",
+            "description": "返回结果数量上限（默认 12，最大 30）"
+          }
+        },
+        "required": ["query"]
+      }
+    }
+  ],
+  "slots": ["composer.toolbar", "settings.page"],
+  "uiSlots": [
+    {
+      "slot": "composer.toolbar",
+      "id": "sticker-picker",
+      "title": "表情包",
+      "uiKind": "picker-grid",
+      "invokeMethod": "listStickers",
+      "icon": "smile",
+      "description": "从本地素材目录挑选表情包"
+    },
+    {
+      "slot": "settings.page",
+      "id": "sticker-config",
+      "title": "表情包目录配置",
+      "uiKind": "config-form",
+      "description": "选择你自己的本地表情包文件夹"
+    }
+  ],
+  "configSchema": [
+    {
+      "key": "stickerDir",
+      "type": "directory",
+      "label": "表情包素材目录",
+      "description": "选择你本机存放表情包图片的文件夹（支持 png / jpg / jpeg / webp / gif；本插件不内置任何第三方版权图片）",
+      "required": false
+    },
+    {
+      "key": "insertMode",
+      "type": "select",
+      "label": "点击表情包行为",
+      "options": [
+        { "value": "attach", "label": "作为图片附件插入输入台" },
+        { "value": "markdown", "label": "插入表情包名称标签" }
+      ],
+      "defaultValue": "attach"
+    }
+  ],
+  "permissions": ["读取用户指定的本地表情包目录图片（只读）"]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "hardware-diagnostics",
+  "name": "硬件体检",
+  "version": "1.0.1",
+  "kind": "capability",
+  "entry": "index.mjs",
+  "icon": "cpu",
+  "description": "查看本机硬件配置、硬盘健康和剩余空间，支持助手只读诊断",
+  "capabilities": ["agent:tools"],
+  "agentTools": [
+    {
+      "name": "inspect_hardware_overview",
+      "description": "只读查看本机处理器、内存、显卡与显存。缺失值会明确标注。",
+      "invokeMethod": "inspectHardwareOverview",
+      "readOnly": true,
+      "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "inspect_storage_health",
+      "description": "只读查看本机物理硬盘健康、卷剩余空间，以及用户已配置的硬盘健康快照。快照带独立来源和日期。",
+      "invokeMethod": "inspectStorageHealth",
+      "readOnly": true,
+      "parameters": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "slots": ["workbench.tab", "settings.page"],
+  "uiSlots": [
+    {
+      "slot": "workbench.tab",
+      "id": "hardware-overview",
+      "title": "硬件体检",
+      "uiKind": "action-checklist-panel",
+      "invokeMethod": "inspect",
+      "icon": "cpu",
+      "description": "容量彩条、CrystalDiskInfo 联动与磁盘清理直跳"
+    },
+    {
+      "slot": "settings.page",
+      "id": "hardware-dashboard",
+      "title": "硬件体检与状态栏",
+      "uiKind": "action-checklist-panel",
+      "invokeMethod": "inspect",
+      "icon": "cpu"
+    },
+    {
+      "slot": "settings.page",
+      "id": "hardware-config",
+      "title": "硬盘健康快照",
+      "uiKind": "config-form"
+    }
+  ],
+  "configSchema": [
+    {
+      "key": "crystalDiskInfoDir",
+      "type": "directory",
+      "label": "硬盘健康快照目录",
+      "description": "可选。选择 CrystalDiskInfo 的本地目录，只读取其中已保存的硬盘健康快照。",
+      "required": false
+    }
+  ],
+  "permissions": [
+    "读取本机硬件配置、硬盘健康及卷容量，按需调用系统和显卡驱动的查询命令",
+    "只读访问你指定目录中的硬盘健康快照"
+  ]
+}

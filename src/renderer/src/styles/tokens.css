@@ -1,0 +1,596 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+/* ============ 字体资产（本地打包，离线可用） ============
+ * Inter（拉丁）+ JetBrains Mono（代码）；中文走系统原生字体（Windows: Microsoft YaHei UI）。
+ * 许可：Inter / JetBrains Mono = SIL OFL 1.1。
+ * 资产在 src/renderer/src/assets/fonts/，由 scripts/build/fetch-fonts.mjs 下载刷新。
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+
+/*
+ * 九十里路 · 全局设计令牌（单一真源）
+ * 严格中性画布、浅/深/自定义三主题与主题风格包正交组合、文字可缩放而图标固定尺寸
+ */
+:root {
+  --term-black: #231f22;
+  --term-red: #a8323a;
+  --term-green: #22664a;
+  --term-yellow: #85520f;
+  --term-blue: #27538e;
+  --term-magenta: #7d3674;
+  --term-cyan: #0f6878;
+  --term-white: #5c555a;
+  --term-bright-black: #5e575c;
+  --term-bright-red: #b83740;
+  --term-bright-green: #1e6e4e;
+  --term-bright-yellow: #8c5308;
+  --term-bright-blue: #235aa3;
+  --term-bright-magenta: #8c3780;
+  --term-bright-cyan: #0b5d6c;
+  --term-bright-white: #383236;
+
+  --user-font-size: 14px;
+
+  /* ============ 便签纸条 6 色（恒定明亮物理纸色，3.0-R2-5） ============
+   * 纸色是**纯装饰**，不承担状态语义（状态由「进行中 / 已归档」表达）。
+   * 深浅两态共用这一套明亮纸色：便签是贴在墙上的实体纸，深色主题把纸调暗
+   * 就会变成与画布同层的泥块，深墨字也跟着发闷。故深色主题不再覆写 --note-*。
+   * 锁死 opacity:1：纸条必须是不透明实体，不能被壁纸半透明穿透——
+   * 便利贴一旦透出背景图，字就压不住了。
+   * 深墨字 #2a2327 与 12 色纸面对比度全部 >= 4.5:1（最低 11.53:1）。
+   */
+  --note-butter-bg: #fff4c2;   --note-butter-tape: #e6d58a;   --note-butter-border: #e9dc9c;   --note-butter-fg: #2a2327;   --note-butter-muted: #5e5560;
+  --note-sakura-bg: #ffd9e0;   --note-sakura-tape: #eeb0bd;   --note-sakura-border: #f0bcc7;   --note-sakura-fg: #2a2327;   --note-sakura-muted: #5e5560;
+  --note-mint-bg: #d3f2e0;     --note-mint-tape: #9fd3b6;     --note-mint-border: #aedcc3;     --note-mint-fg: #2a2327;     --note-mint-muted: #5e5560;
+  --note-sky-bg: #d6ecff;      --note-sky-tape: #9dc6ea;      --note-sky-border: #abd0ee;      --note-sky-fg: #2a2327;      --note-sky-muted: #5e5560;
+  --note-lavender-bg: #e4daff; --note-lavender-tape: #b9a8ea; --note-lavender-border: #c6b8ee; --note-lavender-fg: #2a2327; --note-lavender-muted: #5e5560;
+  --note-ivory-bg: #fbf7ec;    --note-ivory-tape: #ddd5c2;    --note-ivory-border: #e3dccb;    --note-ivory-fg: #2a2327;    --note-ivory-muted: #5e5560;
+
+  /* 动态字阶：随用户字号 12-20px 等比缩放，不连带缩放图标 */
+  --fs-count: clamp(10px, calc(var(--user-font-size) * 0.785), 16px);
+  --fs-xs: clamp(11px, calc(var(--user-font-size) * 0.857), 18px);
+  --fs-sm: clamp(12px, calc(var(--user-font-size) * 0.928), 19px);
+  --fs-base: var(--user-font-size);
+  --fs-md: clamp(14px, calc(var(--user-font-size) * 1.143), 23px);
+  --fs-lg: clamp(17px, calc(var(--user-font-size) * 1.428), 28px);
+  --fs-hero: clamp(22px, calc(var(--user-font-size) * 1.85), 36px);
+
+  --lh-tight: 1.25;
+  /* 正文行高 1.5（宽松档保留 1.75） */
+  --lh-base: 1.5;
+  --lh-relaxed: 1.75;
+
+  /* 圆角刻度（对齐 Design.md §3） */
+  --radius-badge: 2px;
+  --radius-tag: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-island: 12px;
+
+  /* 窗口三键覆盖层：原生控件占用顶框右侧这一宽度，纯净顶框据此留位。 */
+  --window-controls-inset: 138px;
+  /* 全站统一纯净拖拽顶框高度（32–36px 黄金中位，只放拖动与原生三键）。 */
+  /* 顶栏统一高度：各栏头部同一行、同一底色、图标同一垂直中线。 */
+  --topbar-h: 40px;
+
+  /* 动效时长档位（100/150/200/300）；缓动 (.22,1,.36,1) */
+  --duration-micro: 100ms;
+  --duration-popover: 140ms;
+  --duration-popover-exit: 100ms;
+  --duration-panel: 200ms;
+  --duration-slow: 300ms;
+  --duration-stage: 180ms;
+  --duration-stage-enter: 160ms;
+  --duration-flip: 240ms;
+  --duration-fold: 200ms;
+  --duration-theme: 220ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.35, 0.4, 1);
+
+  /* 字体：优先使用随包分发的 Inter（拉丁），中文回退系统原生无衬线字体（不捆绑非 OFL 中文字体）。 */
+  --font-sans: var(--font-sans-default);
+  --font-sans-default: "Inter", "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-default);
+  --font-mono-default: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  /* 主题风格底层实色（默认 neutral 浅色：「花信」信笺纸暖调基底，已通过 4.5:1 / 3:1 对比校准） */
+  --pack-canvas: #f3efed;
+  --pack-island: #fcfbfa;
+  --pack-sidebar-light: #f4f0ee;
+  --pack-sidebar: var(--pack-sidebar-light);
+  --pack-workbench: #f8f5f3;
+  --pack-subtle: #f6f1ef;
+  --pack-elevated: #ffffff;
+  --pack-fg: #1f1c1e;
+  --pack-fg-secondary: #5f555b;
+  --pack-fg-muted: #6b6167;
+  --pack-accent: #3f5359;
+  --pack-accent-fg: #f8f5f3;
+  --pack-focus-ring: #546a71;
+  --ink-pine: #295e4e;
+  --ink-indigo: #394d8a;
+  --ink-amber: #704420;
+  --ink-rose: #823e53;
+  --ink-neutral: #52474f;
+  --stamp-shade: #111013;
+  --stamp-fg: #fcfbfa;
+  --stamp-info: #2f5d9f;
+  --stamp-success: #2b6e56;
+  --stamp-warning: #9c5b1c;
+  --stamp-danger: #b54249;
+  --stamp-slate: #4c5764;
+  --stamp-teal: #2b6f78;
+  --stamp-plum: #824460;
+  --status-danger-hover-bg: rgba(181, 66, 73, 0.1);
+  --wallpaper-secondary: #3b3338;
+  --wallpaper-muted: #40383d;
+
+  --bg-canvas: var(--pack-canvas);
+  --bg-island: var(--pack-island);
+  --bg-sidebar: var(--pack-sidebar);
+  --bg-window-frame: var(--pack-island);
+  --bg-workbench: var(--pack-workbench);
+  --bg-subtle: var(--pack-subtle);
+  --bg-elevated: var(--pack-elevated);
+  --bg-hover: rgba(56, 44, 52, 0.055);
+  --bg-active: rgba(56, 44, 52, 0.09);
+  --bg-scrim: rgba(31, 28, 30, 0.34);
+
+  --text-primary: var(--pack-fg);
+  --text-secondary: var(--pack-fg-secondary);
+  --text-muted: var(--pack-fg-muted);
+  --text-faint: color-mix(in srgb, var(--pack-fg-muted) 72%, var(--pack-canvas));
+
+  /* 浅色轮廓：14% 发丝细线与 26% 强边框分层卡片与输入框；控件必要边界由 --control-outline 保证 >=3:1 */
+  --border-hairline: rgba(91, 70, 85, 0.14);
+  --border-strong: rgba(91, 70, 85, 0.26);
+  --control-outline: #82757e;
+
+  --accent: var(--pack-accent);
+  --accent-fg: var(--pack-accent-fg);
+  --accent-press-shade: #000;
+  --accent-soft: rgba(63, 83, 89, 0.1);
+  --accent-rose: #b1848d;
+  /* 批注令牌用于编号、原文范围和输入台胶囊。胶囊描边按底色叠加后的对比度校准。 */
+  --annotation: #3a6a8c;
+  --annotation-fg: #fcfbfa;
+  --annotation-hover: #335e7c;
+  --annotation-soft: rgba(58, 106, 140, 0.13);
+  --annotation-soft-hover: rgba(58, 106, 140, 0.2);
+  --annotation-border: rgba(58, 106, 140, 0.68);
+  --focus-ring: var(--pack-focus-ring);
+  --composer-border: color-mix(in srgb, var(--accent) 42%, var(--border-strong));
+  --composer-border-focus: color-mix(in srgb, var(--accent) 72%, var(--border-strong));
+
+  /* 沉稳矿物语义色（状态点缀、权限色标、diff 与图表；浅底文字 >= 4.5:1、危险按键 >= 4.5:1） */
+  --status-ask: #955a2c;
+  --status-auto: #2f6f58;
+  --status-readonly: #546a71;
+  --status-success: #2f6f58;
+  --status-warning: #955a2c;
+  --status-danger: #b54249;
+  --status-danger-fg: #ffffff;
+  --diff-add: #2f6f58;
+  --diff-del: #b54249;
+
+  /* ============ 花信矿物语义色板 ============
+   * 低饱和中明度颜料色系（饱和度约 30–52%，零荧光）。规矩：
+   * ① 常态按**指标身份**分色，只有越线（>=80% 琥珀 / >=92% 朱砂）才切告警色；
+   * ② 只落在 5px 细条、5×5px 色块、图例点与 16px 语义图标上（面积约 8%），
+   *    其余 92% 保持纸墨留白；
+   * ③ 非文字图形对底色 >= 3:1，深色模式一律用同色相提亮变体，防发暗发沉；
+   * ④ 组件只引用令牌，不写散装 hex。
+   */
+  --mineral-cpu: #3f7f7a;     /* 松石青 */
+  --mineral-memory: #5b6aa8;  /* 蓝紫 */
+  --mineral-gpu: #b07b32;     /* 琥珀 */
+  --mineral-vram: #a2546a;    /* 绛梅品红 */
+  /* ============ 主会话 Markdown 排版令牌（3.0-R2-2） ============
+   * 行内代码要自己站出来（微色底 + 1px 细边 + 语义色字），引用要一眼认出「别人的话」，
+   * 表格要读成一张卡片而不是 Excel 网格。深浅两态各自校准，正文与行内码对底色 >= 4.5:1。
+   */
+  --code-inline-bg: color-mix(in srgb, var(--accent) 10%, var(--bg-elevated));
+  --code-inline-fg: color-mix(in srgb, var(--accent) 35%, var(--pack-fg));
+  --code-block-head-bg: #efeae7;
+  --code-block-lang-fg: #6b5a63;
+  --quote-rule: color-mix(in srgb, var(--accent) 72%, var(--text-primary));
+  --quote-bg: color-mix(in srgb, var(--accent) 7%, transparent);
+  --list-marker: color-mix(in srgb, var(--accent) 68%, var(--text-primary));
+  --table-head-bg: #f2ece9;
+  --table-row-hover: rgba(56, 44, 52, 0.045);
+  --table-row-stripe: rgba(56, 44, 52, 0.018);
+
+  /* 多会话页签色标：按会话 id 稳定哈希取 1..6，只用于 2px 强调条与 5×5px 色点 */
+  --tab-tone-1: #2f6f58;
+  --tab-tone-2: #3f5f8a;
+  --tab-tone-3: #8a5a2c;
+  --tab-tone-4: #8a4a63;
+  --tab-tone-5: #3f7f7a;
+  --tab-tone-6: #5b6aa8;
+  /* 上下文透视镜的四层分段，与硬件四色同明度区间 */
+  --mineral-layer-system: #4d6b8a;   /* 系统提示 · 灰青蓝 */
+  --mineral-layer-history: #4a7f66;  /* 对话正文 · 苔松绿 */
+  --mineral-layer-tools: #9a6a34;    /* 工具输出 · 暖棕珀 */
+  --mineral-layer-memory: #8a5468;   /* 附件与记忆 · 暮梅紫红 */
+
+  /* 统计图表与热力图序列令牌 */
+  --chart-series-1: #257474;
+  --chart-series-2: #4f6e31;
+  --chart-series-3: #40569a;
+  --chart-series-4: #9f58a5;
+  --chart-series-5: #a86a2e;
+  --chart-series-6: #ab435a;
+  --chart-series-other: var(--text-secondary);
+  --heatmap-level-1: rgba(74, 107, 120, 0.3);
+  --heatmap-level-2: rgba(74, 107, 120, 0.48);
+  --heatmap-level-3: rgba(74, 107, 120, 0.68);
+  --heatmap-level-4: rgba(74, 107, 120, 0.88);
+
+  /* 推理滑条五套动效（只作用于滑条轨道；文字色按浅底 >= 4.5:1 校验） */
+  --effort-huaxin-from: #546a71;
+  --effort-huaxin-mid: #66525f;
+  --effort-huaxin-to: #9c5f6e;
+  --effort-huaxin-text: #5b4655;
+  --effort-huaxin-particle: #f8eff1;
+  --effort-stars-from: #3b82f6;
+  --effort-stars-to: #7c3aed;
+  --effort-stars-text: #6d28d9;
+  --effort-petals-from: #ec4899;
+  --effort-petals-to: #db2777;
+  --effort-petals-text: #9d174d;
+  --effort-aurora-from: #059669;
+  --effort-aurora-to: #047857;
+  --effort-aurora-text: #065f46;
+  --effort-minimal-from: var(--border-strong);
+  --effort-minimal-to: var(--text-primary);
+  --effort-minimal-text: var(--text-primary);
+  --effort-particle: #f8fafc;
+
+  --surface-highlight-top: rgba(255, 255, 255, 0.64);
+  --shadow-island: 0 1px 2px rgba(31, 28, 30, 0.04);
+  --shadow-popover: inset 0 1px 0 var(--surface-highlight-top), 0 12px 32px rgba(31, 28, 30, 0.12), 0 2px 6px rgba(31, 28, 30, 0.06);
+  --shadow-composer: 0 1px 2px rgba(31, 28, 30, 0.04);
+  --shadow-composer-focus: 0 2px 10px rgba(31, 28, 30, 0.06), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  --shadow-knob: 0 1px 4px rgba(31, 28, 30, 0.35);
+  /* 控件级微投影（页签滑块、紧凑选择器等）：只给一层贴地暗边，不做浮岛式大投影 */
+  --shadow-control: inset 0 1px 0 var(--surface-highlight-top), 0 1px 2px rgba(31, 28, 30, 0.06);
+  --island-backdrop: none;
+
+  /* 自定义主题运行变量 */
+  --custom-bg-pos-x: 50%;
+  --custom-bg-pos-y: 50%;
+  --custom-bg-zoom: 1;
+  --custom-blur-pad: 0;
+  --custom-overlay-opacity: 0.35;
+  --custom-blur-px: 8px;
+  --custom-saturation: 100%;
+  --custom-surface-alpha: 0.78;
+}
+
+[data-window-kind="detached"] {
+  --topbar-h: 38px;
+}
+
+/* 微缩图使用草稿基底，避免继承已保存的背景和文字计算值。 */
+.appearance-workspace-preview {
+  --bg-canvas: var(--pack-canvas);
+  --bg-island: var(--pack-island);
+  --bg-sidebar: var(--pack-sidebar);
+  --text-primary: var(--pack-fg);
+}
+
+.appearance-workspace-preview[data-base-theme="light"] {
+  --pack-sidebar: var(--pack-sidebar-light);
+}
+
+/* 深色主题基底：「花信」深墨画布 + 烟绛碳面 + 绛粉强调 */
+[data-theme="dark"],
+[data-theme="custom"][data-base-theme="dark"] {
+  --term-black: #2a262f;
+  --term-red: #e57b82;
+  --term-green: #6ab89a;
+  --term-yellow: #e0a36e;
+  --term-blue: #8fb2e6;
+  --term-magenta: #d493c2;
+  --term-cyan: #6cc4cf;
+  --term-white: #d8d1d6;
+  --term-bright-black: #9c949a;
+  --term-bright-red: #f2969c;
+  --term-bright-green: #85d1b3;
+  --term-bright-yellow: #f0bc89;
+  --term-bright-blue: #a8c7f5;
+  --term-bright-magenta: #e6add6;
+  --term-bright-cyan: #8adbe3;
+  --term-bright-white: #f5f2f4;
+
+  --pack-canvas: #111013;
+  /* 便签纸色**不随主题切换**（3.0-R2-5）：深色下仍用 :root 的恒定明亮纸色 + 深墨字。
+     深色纸会与画布同层、字也发闷，等于把「贴纸」降级成暗块。 */
+
+  --pack-island: #19171c;
+  --pack-sidebar: #141317;
+  --pack-workbench: #16141a;
+  --pack-subtle: #201d24;
+  --pack-elevated: #242128;
+  --pack-fg: #f2eeee;
+  --pack-fg-secondary: #b4a9b0;
+  --pack-fg-muted: #938b91;
+  --pack-accent: #b09ba9;
+  --pack-accent-fg: #141216;
+  --accent-press-shade: #fff;
+  --pack-focus-ring: #8eb0b8;
+  --ink-pine: #8ed2b6;
+  --ink-indigo: #a6b9f4;
+  --ink-amber: #e8b27d;
+  --ink-rose: #f0a7b8;
+  --ink-neutral: #d2c8cf;
+  --stamp-shade: #111013;
+  --stamp-fg: #fcfbfa;
+  --stamp-info: #3768b0;
+  --stamp-success: #2c785d;
+  --stamp-warning: #a46421;
+  --stamp-danger: #c04850;
+  --stamp-slate: #4f5a68;
+  --stamp-teal: #2e7b85;
+  --stamp-plum: #924e6e;
+  --status-danger-hover-bg: rgba(229, 123, 130, 0.14);
+  --wallpaper-secondary: #dfd5da;
+  --wallpaper-muted: #d1c7ce;
+
+  --bg-hover: rgba(242, 238, 238, 0.065);
+  --bg-active: rgba(242, 238, 238, 0.11);
+  --bg-scrim: rgba(0, 0, 0, 0.62);
+
+  --border-hairline: rgba(232, 222, 226, 0.13);
+  --border-strong: rgba(232, 222, 226, 0.26);
+  --control-outline: #817683;
+
+  --accent-soft: rgba(176, 155, 169, 0.14);
+  --accent-rose: #d99aa8;
+  --annotation: #8fb8d4;
+  --annotation-fg: #111013;
+  --annotation-hover: #a5c8e0;
+  --annotation-soft: rgba(143, 184, 212, 0.18);
+  --annotation-soft-hover: rgba(143, 184, 212, 0.26);
+  --annotation-border: rgba(143, 184, 212, 0.46);
+  --focus-ring: var(--pack-focus-ring);
+  --composer-border: color-mix(in srgb, var(--accent) 34%, var(--border-strong));
+  --composer-border-focus: color-mix(in srgb, var(--accent) 62%, var(--border-strong));
+
+  --status-ask: #e0a36e;
+  --status-auto: #6ab89a;
+  --status-readonly: #8eb0b8;
+  --status-success: #6ab89a;
+  --status-warning: #e0a36e;
+  --status-danger: #e57b82;
+  --status-danger-fg: #19171c;
+  --diff-add: #6ab89a;
+  --diff-del: #e57b82;
+
+  /* 矿物色板深色提亮变体（同色相提亮，对深色岛面 >= 3:1） */
+  --mineral-cpu: #6bb3ac;
+  --mineral-memory: #8d9cd6;
+  --mineral-gpu: #d9a45b;
+  --mineral-vram: #d4859a;
+  /* 深色下的 Markdown 排版令牌：底色提亮而不是压黑，行内码换同色相提亮变体。 */
+  --code-inline-bg: color-mix(in srgb, var(--accent) 16%, var(--bg-elevated));
+  --code-inline-fg: color-mix(in srgb, var(--accent) 35%, var(--pack-fg));
+  --code-block-head-bg: #221f27;
+  --code-block-lang-fg: #b7a9b1;
+  --quote-rule: color-mix(in srgb, var(--accent) 62%, var(--text-primary));
+  --quote-bg: color-mix(in srgb, var(--accent) 10%, transparent);
+  --list-marker: color-mix(in srgb, var(--accent) 58%, var(--text-primary));
+  --table-head-bg: #221f27;
+  --table-row-hover: rgba(242, 238, 238, 0.05);
+  --table-row-stripe: rgba(242, 238, 238, 0.022);
+
+  --tab-tone-1: #8ed2b6;
+  --tab-tone-2: #a6b9f4;
+  --tab-tone-3: #e8b27d;
+  --tab-tone-4: #f0a7b8;
+  --tab-tone-5: #6bb3ac;
+  --tab-tone-6: #8d9cd6;
+  --mineral-layer-system: #8fb2d4;
+  --mineral-layer-history: #85c0a0;
+  --mineral-layer-tools: #d8a56a;
+  --mineral-layer-memory: #cf8fa2;
+
+  --chart-series-1: #78c9cd;
+  --chart-series-2: #759c59;
+  --chart-series-3: #91a9ec;
+  --chart-series-4: #cb9bda;
+  --chart-series-5: #e0a96e;
+  --chart-series-6: #f087a0;
+  --heatmap-level-1: rgba(142, 182, 196, 0.3);
+  --heatmap-level-2: rgba(142, 182, 196, 0.48);
+  --heatmap-level-3: rgba(142, 182, 196, 0.68);
+  --heatmap-level-4: rgba(142, 182, 196, 0.88);
+
+  /* 推理滑条五套动效：深色底高可读填充与文字（>= 4.5:1） */
+  --effort-huaxin-from: #7ea2ab;
+  --effort-huaxin-mid: #8a7384;
+  --effort-huaxin-to: #d493a2;
+  --effort-huaxin-text: #d99aa8;
+  --effort-huaxin-particle: #fff5f7;
+  --effort-stars-from: #60a5fa;
+  --effort-stars-to: #a78bfa;
+  --effort-stars-text: #c4b5fd;
+  --effort-petals-from: #f472b6;
+  --effort-petals-to: #f9a8d4;
+  --effort-petals-text: #f9a8d4;
+  --effort-aurora-from: #34d399;
+  --effort-aurora-to: #6ee7b7;
+  --effort-aurora-text: #6ee7b7;
+  --effort-minimal-from: var(--border-strong);
+  --effort-minimal-to: var(--text-primary);
+  --effort-minimal-text: var(--text-primary);
+  --effort-particle: #f8fafc;
+
+  --surface-highlight-top: rgba(255, 255, 255, 0.06);
+  --shadow-island: 0 1px 2px rgba(0, 0, 0, 0.16);
+  --shadow-popover: inset 0 1px 0 var(--surface-highlight-top), 0 14px 36px rgba(0, 0, 0, 0.56), 0 2px 6px rgba(0, 0, 0, 0.36);
+  --shadow-composer: 0 1px 2px rgba(0, 0, 0, 0.16);
+  --shadow-composer-focus: 0 2px 10px rgba(0, 0, 0, 0.24), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  --shadow-knob: 0 1px 4px rgba(0, 0, 0, 0.48);
+  /* 深色底没有「纸面高光」，控件微投影只留贴地暗边，保证滑块与描边仍分得开 */
+  --shadow-control: inset 0 1px 0 var(--surface-highlight-top), 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+/* 自定义主题（浅色基底）：控件微投影跟随自定义前景色，避免浅底叠深影或深底叠浅影。
+   深色基底由上面 `[data-theme="custom"][data-base-theme="dark"]` 的更高特异性接管。 */
+[data-theme="custom"] {
+  --shadow-control: inset 0 1px 0 var(--surface-highlight-top), 0 1px 2px color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+/* 自定义配色与材质只作用于工作区，设置页沿用实色明暗基底。 */
+[data-theme="custom"] :is(.workspace-canvas, .detached-appearance),
+.appearance-workspace-preview[data-theme="custom"] {
+  --bg-canvas: var(--pack-canvas);
+  --bg-island: color-mix(
+    in srgb,
+    var(--custom-surface-base, var(--pack-island)) calc(var(--custom-surface-alpha, 0.78) * 100%),
+    transparent
+  );
+  --bg-sidebar: color-mix(
+    in srgb,
+    var(--custom-surface-base, var(--pack-sidebar)) calc(var(--custom-surface-alpha, 0.78) * 100%),
+    transparent
+  );
+  --bg-workbench: color-mix(
+    in srgb,
+    var(--custom-surface-base, var(--pack-workbench)) calc(var(--custom-surface-alpha, 0.78) * 100%),
+    transparent
+  );
+  --bg-subtle: color-mix(
+    in srgb,
+    var(--custom-subtle-base, var(--pack-subtle)) calc(clamp(0.45, var(--custom-surface-alpha, 0.78) + 0.06, 1) * 100%),
+    transparent
+  );
+  --bg-elevated: var(--custom-elevated-base, var(--pack-elevated));
+
+  --text-primary: var(--custom-fg, var(--pack-fg));
+  --text-secondary: var(--custom-fg-secondary, var(--pack-fg-secondary));
+  --text-muted: var(--custom-fg-muted, var(--pack-fg-muted));
+  --text-faint: color-mix(in srgb, var(--text-muted) 72%, var(--bg-canvas));
+
+  --accent: var(--custom-accent, var(--pack-accent));
+  --accent-fg: var(--custom-accent-fg, var(--pack-accent-fg));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --focus-ring: var(--custom-accent, var(--pack-focus-ring));
+  --composer-border: color-mix(in srgb, var(--accent) 38%, var(--border-strong));
+  --composer-border-focus: color-mix(in srgb, var(--accent) 68%, var(--border-strong));
+
+  --island-backdrop: blur(var(--custom-blur-px, 8px));
+}
+
+/* 防止极端像素穿过低透明度承载面后淹没文字；自定义色以同明度纸面的染色保留。 */
+[data-has-wallpaper="true"] .workspace-canvas,
+.appearance-workspace-preview[data-has-wallpaper="true"] {
+  --bg-canvas: var(--pack-canvas);
+  --wallpaper-controls-bg: var(--pack-island);
+  --wallpaper-scrim: color-mix(
+    in srgb,
+    var(--pack-canvas) calc(var(--custom-overlay-opacity, 0.35) * 100%),
+    transparent
+  );
+  --bg-island: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--custom-surface-base, var(--pack-island)) 16%, var(--pack-island))
+      calc(var(--custom-surface-alpha, 0.45) * 100%),
+    transparent
+  );
+  --bg-sidebar: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--custom-surface-base, var(--pack-sidebar)) 16%, var(--pack-sidebar))
+      calc(var(--custom-surface-alpha, 0.45) * 100%),
+    transparent
+  );
+  --bg-workbench: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--custom-surface-base, var(--pack-workbench)) 16%, var(--pack-workbench))
+      calc(var(--custom-surface-alpha, 0.45) * 100%),
+    transparent
+  );
+  --bg-subtle: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--custom-subtle-base, var(--pack-subtle)) 16%, var(--pack-subtle))
+      calc(clamp(0.35, var(--custom-surface-alpha, 0.45) + 0.06, 1) * 100%),
+    transparent
+  );
+  --bg-elevated: color-mix(in srgb, var(--custom-surface-base, var(--pack-elevated)) 16%, var(--pack-elevated));
+  --text-primary: color-mix(in srgb, var(--custom-fg, var(--pack-fg)) 8%, var(--pack-fg));
+  --text-secondary: color-mix(in srgb, var(--custom-fg, var(--wallpaper-secondary)) 8%, var(--wallpaper-secondary));
+  --text-muted: color-mix(in srgb, var(--custom-fg, var(--wallpaper-muted)) 8%, var(--wallpaper-muted));
+  --text-faint: var(--text-muted);
+  --island-backdrop: blur(var(--custom-blur-px, 8px));
+}
+
+[data-reduced-motion="true"] {
+  --duration-micro: 0ms;
+  --duration-popover: 0ms;
+  --duration-popover-exit: 0ms;
+  --duration-panel: 0ms;
+  --duration-slow: 0ms;
+  --duration-stage: 0ms;
+  --duration-stage-enter: 0ms;
+  --duration-flip: 0ms;
+  --duration-fold: 0ms;
+  --duration-theme: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms;
+    --duration-popover: 0ms;
+    --duration-popover-exit: 0ms;
+    --duration-panel: 0ms;
+    --duration-slow: 0ms;
+    --duration-stage: 0ms;
+    --duration-stage-enter: 0ms;
+    --duration-flip: 0ms;
+    --duration-fold: 0ms;
+    --duration-theme: 0ms;
+  }
+}

@@ -1,0 +1,85 @@
+name: Bug 报告 / Bug Report
+description: 报告功能缺陷、崩溃、界面异常或恢复/权限问题（请勿提交未公开安全漏洞）
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！**未公开的安全漏洞请勿在此提交**，请改用 [GitHub Private Security Advisories](https://github.com/Gazer-887/mile90/security/advisories/new)（若页面提示私密通道尚未开启，请按 [SECURITY.md](https://github.com/Gazer-887/mile90/blob/main/SECURITY.md) 处理，切勿在公开 Issue 披露漏洞细节）。
+        请仅使用虚构示例数据，**切勿粘贴真实 API Key、口令、个人绝对路径、真实数据库或完整私人聊天记录**。
+
+  - type: input
+    id: version
+    attributes:
+      label: 提交 SHA / 版本（Commit / Version）
+      description: 例如 0.14.0-dev.1 或 git rev-parse --short HEAD 的输出
+      placeholder: "0.14.0-dev.1 / abc1234"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境（OS / Node.js / 入口）
+      description: 说明 Windows 版本、Node.js 版本以及使用的入口（桌面开发态 / 解包版 / m90 CLI）
+      placeholder: "Windows 11 x64 / Node 24.x / npm run dev"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 受影响模块（Area）
+      options:
+        - 桌面工作台 UI（设置 / 对话 / 布局 / 主题）
+        - 内核与工具（MileCore / 文件 / 搜索 / 终端）
+        - 文件恢复 / 时间旅行
+        - 模型接入 / BYOK / 账号池 / 路由
+        - 记忆与 ACE 复盘
+        - 权限 / 审批 / Windows 沙箱 / 凭证库
+        - 内置浏览器 / 桌面操控
+        - m90 CLI
+        - 官方插件 / MCP / 技能
+        - 构建 / 测试 / 文档 / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最短复现步骤（Steps to Reproduce）
+      placeholder: |
+        1. 在空测试目录中...
+        2. 切换到...
+        3. 执行...
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期结果与实际结果（Expected vs Actual）
+      description: 若涉及文件恢复或写操作，请注明原件是否有备份、磁盘真实状态与界面显示是否一致。
+      placeholder: |
+        预期：...
+        实际：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 已脱敏日志或错误摘录（可选）
+      description: 粘贴前请移除个人路径、密钥、令牌和私密对话内容。
+      render: text
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认（Required Checks）
+      options:
+        - label: 我确认内容已脱敏，不含真实 API Key、口令、个人目录路径或真实数据库。
+          required: true
+        - label: 我确认这不是未公开的安全漏洞（安全漏洞请走私密报告通道）。
+          required: true

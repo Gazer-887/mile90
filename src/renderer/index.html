@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: jiushililu-media:; media-src 'self' data: blob: jiushililu-wallpaper: jiushililu-media:; font-src 'self' data: blob: jiushililu-media:; connect-src 'self' jiushililu-media:; frame-src 'self' blob: jiushililu-media:; object-src 'self' blob: jiushililu-media:; worker-src 'self' blob:;"
+    />
+    <style>
+      html:not(:has(#root > *)) {
+        color-scheme: light;
+        background-color: #f3efed;
+      }
+      html[data-base-theme="dark"]:not(:has(#root > *)) {
+        color-scheme: dark;
+        background-color: #111013;
+      }
+      body { margin: 0; }
+      #root:empty::before {
+        content: "";
+        display: block;
+        height: 39px;
+        border-bottom: 1px solid rgba(56, 44, 52, 0.125);
+      }
+      html[data-base-theme="dark"] #root:empty::before {
+        border-color: rgba(242, 238, 238, 0.1);
+      }
+      #root > .app-shell-viewport {
+        animation: renderer-mount 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes renderer-mount {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not(:has(#root > *)):not([data-base-theme="light"]) {
+          color-scheme: dark;
+          background-color: #111013;
+        }
+        html:not([data-base-theme="light"]) #root:empty::before {
+          border-color: rgba(242, 238, 238, 0.1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #root > .app-shell-viewport { animation: none; }
+      }
+    </style>
+    <title>九十里路</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

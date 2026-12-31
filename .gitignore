@@ -1,0 +1,54 @@
+# 本地规范、桥接与工程记录
+/AGENTS.md
+/Design.md
+/CLAUDE.md
+/PLAN/
+/NOTEBOOK/
+/DIARY/
+/DOC/
+
+# 终端及工具私有状态
+/.zcode/
+/.stepcode/plans/
+/.agents/
+/.claude/
+/.codex/
+/.workbuddy-ai/
+/.idea/
+/.vscode/
+/skills/
+/mcp/
+
+# 凭证与本地环境
+.env*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+**/generated/*
+
+# 依赖、构建、测试与运行产物
+node_modules/
+/dist/
+/out/
+/build/
+/release/
+/coverage/
+/test-results/
+/.vitest/
+/playwright-report/
+/evidence/
+/_scratch/
+*.log
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Multi-session workspace ownership
+.work-lock.json

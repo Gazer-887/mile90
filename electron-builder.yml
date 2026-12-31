@@ -1,0 +1,95 @@
+appId: com.jiushililu.desktop
+productName: "九十里路"
+# node-pty@1.1.0 为预编译 N-API（已在 Electron 44.9.3 与 Node 24.17.0 实测可直接加载），
+# 本机无 Visual Studio C++ 构建工具，禁用无意义的 @electron/rebuild，打包后再以真实 exe 入口验证原生加载。
+npmRebuild: false
+directories:
+  buildResources: resources
+  output: release
+files:
+  - out/**
+  - resources/icon.png
+  - resources/icon.ico
+  # 更新清单是构建后外部元数据，严禁误入安装包；fixture 公钥同样只留 release/。
+  - '!**/update-manifest*.json'
+  - '!**/*.pub.pem'
+asar: true
+asarUnpack:
+  - "node_modules/node-pty/**/*"
+  - "node_modules/@vscode/ripgrep-win32-x64/**/*"
+extraFiles:
+  - from: resources/cli/jsll.cmd
+    to: jsll.cmd
+  - from: resources/cli/jiushililu.cmd
+    to: jiushililu.cmd
+  - from: build/cli/m90.exe
+    to: m90.exe
+  - from: build/cli/mile90.exe
+    to: mile90.exe
+  - from: LICENSE
+    to: LICENSE
+  - from: NOTICE
+    to: NOTICE
+  - from: THIRD_PARTY_NOTICES.txt
+    to: THIRD_PARTY_NOTICES.txt
+  - from: src/shared/genui/LICENSE
+    to: licenses/genui/LICENSE
+  - from: src/shared/genui/NOTICE.md
+    to: licenses/genui/NOTICE.md
+  - from: src/shared/model-config/vendor/cel-engine.LICENSE.txt
+    to: licenses/cel-js/LICENSE.txt
+extraResources:
+  - from: resources/icon.ico
+    to: resources/icon.ico
+  - from: resources/icon.png
+    to: resources/icon.png
+  - from: plugins/voice-input
+    to: official-plugins/voice-input
+    filter:
+      - "*.mjs"
+      - "manifest.json"
+      - "package.json"
+      - "package-lock.json"
+      - "README.md"
+  - from: plugins/voice-input/LICENSES
+    to: official-plugins/voice-input/LICENSES
+  - from: plugins/voice-input/node_modules/sherpa-onnx-node
+    to: official-plugins/voice-input/node_modules/sherpa-onnx-node
+  - from: plugins/voice-input/node_modules/sherpa-onnx-win-x64
+    to: official-plugins/voice-input/node_modules/sherpa-onnx-win-x64
+  - from: plugins/sticker-pack
+    to: official-plugins/sticker-pack
+    filter:
+      - "*.mjs"
+      - "manifest.json"
+  - from: plugins/hardware-diagnostics
+    to: official-plugins/hardware-diagnostics
+    filter:
+      - "*.mjs"
+      - "manifest.json"
+  - from: plugins/disk-cleanup
+    to: official-plugins/disk-cleanup
+    filter:
+      - "*.mjs"
+      - "manifest.json"
+  - from: build/sandbox/jsll-sandbox-exec.exe
+    to: sandbox/jsll-sandbox-exec.exe
+  - from: build/vault-prompt/jsll-vault-prompt.exe
+    to: vault-prompt/jsll-vault-prompt.exe
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  include: resources/installer.nsh
+  artifactName: "Jiushililu-Setup-${version}-${arch}.${ext}"
+portable:
+  artifactName: "Jiushililu-Portable-${version}-${arch}.${ext}"

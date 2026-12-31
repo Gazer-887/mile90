@@ -1,0 +1,260 @@
+/* 便签纸条墙（M12-2 / P2-D / 3.0-R2-5）
+ * 纸色是纯装饰，不承担状态语义。本文件补齐 12 色纸面、胶带、边框、色点，
+ * 以及置顶、拖拽排序、标签的局部状态；布局骨架仍由 app.css 的 .note-wall 承担。
+ *
+ * 恒定明亮物理纸色（3.0-R2-5）：12 色纸面在浅色与深色主题下完全一致，
+ * 一律用 5.x 级深墨字。深色主题不再把纸压成深泥块——便利贴是贴在墙上的实体纸，
+ * 纸一旦跟画布同明度，深墨字就糊了，浅字又不符合纸的物理直觉。
+ * 对比度：正文 #2a2327 / 次要 #5e5560 与 12 色纸面全部 >= 4.5:1；
+ * 描边与纸面 >= 3:1；胶带为半透明和纸，只做层次不承载文字。
+ */
+
+/* 新增 6 色的纸张令牌。原有 6 色继续复用 tokens.css 的 --note-*。 */
+:root {
+  --note-apricot-bg: #ffe3cf; --note-apricot-tape: #edb894; --note-apricot-border: #f2c4a4; --note-apricot-fg: #2a2327; --note-apricot-muted: #5e5560;
+  --note-mist-bg: #dfe8e9;    --note-mist-tape: #a9bfc2;    --note-mist-border: #b8cbcd;    --note-mist-fg: #2a2327;    --note-mist-muted: #5e5560;
+  --note-moss-bg: #e2ebcf;    --note-moss-tape: #b4c68b;    --note-moss-border: #c2d29b;    --note-moss-fg: #2a2327;    --note-moss-muted: #5e5560;
+  --note-coral-bg: #ffdcd4;   --note-coral-tape: #eda99a;   --note-coral-border: #f1b6a8;   --note-coral-fg: #2a2327;   --note-coral-muted: #5e5560;
+  --note-clay-bg: #ecdfd3;    --note-clay-tape: #c8ab92;    --note-clay-border: #d4b8a1;    --note-clay-fg: #2a2327;    --note-clay-muted: #5e5560;
+  --note-stone-bg: #e7e5e2;   --note-stone-tape: #bcb7b1;   --note-stone-border: #c9c4be;   --note-stone-fg: #2a2327;   --note-stone-muted: #5e5560;
+}
+
+/* 旧版的深色泥巴覆写已整体移除：12 色纸面在深色主题下沿用上面的明亮纸色。
+   这里只加深色态下的贴靠投影，让亮纸浮在深画布上不显得平贴。 */
+
+/* 12 色纸面：原有 6 色映射既有令牌；新增 6 色映射上面的纸张令牌。 */
+.note-butter   { --note-bg: var(--note-butter-bg);   --note-tape: var(--note-butter-tape);   --note-border: var(--note-butter-border);   --note-fg: var(--note-butter-fg);   --note-muted: var(--note-butter-muted);   --note-tape-strong: #cdb85f; --note-pin: #7d6a1d; }
+.note-sakura   { --note-bg: var(--note-sakura-bg);   --note-tape: var(--note-sakura-tape);   --note-border: var(--note-sakura-border);   --note-fg: var(--note-sakura-fg);   --note-muted: var(--note-sakura-muted);   --note-tape-strong: #d98b9c; --note-pin: #8a4152; }
+.note-mint     { --note-bg: var(--note-mint-bg);     --note-tape: var(--note-mint-tape);     --note-border: var(--note-mint-border);     --note-fg: var(--note-mint-fg);     --note-muted: var(--note-mint-muted);     --note-tape-strong: #78b795; --note-pin: #2f6b4f; }
+.note-sky      { --note-bg: var(--note-sky-bg);      --note-tape: var(--note-sky-tape);      --note-border: var(--note-sky-border);      --note-fg: var(--note-sky-fg);      --note-muted: var(--note-sky-muted);      --note-tape-strong: #74a9d6; --note-pin: #2f5f86; }
+.note-lavender { --note-bg: var(--note-lavender-bg); --note-tape: var(--note-lavender-tape); --note-border: var(--note-lavender-border); --note-fg: var(--note-lavender-fg); --note-muted: var(--note-lavender-muted); --note-tape-strong: #9680d6; --note-pin: #5b478d; }
+.note-ivory    { --note-bg: var(--note-ivory-bg);    --note-tape: var(--note-ivory-tape);    --note-border: var(--note-ivory-border);    --note-fg: var(--note-ivory-fg);    --note-muted: var(--note-ivory-muted);    --note-tape-strong: #c2b79d; --note-pin: #6b6047; }
+
+.note-apricot  { --note-bg: var(--note-apricot-bg);  --note-tape: var(--note-apricot-tape);  --note-border: var(--note-apricot-border);  --note-fg: var(--note-apricot-fg);  --note-muted: var(--note-apricot-muted);  --note-tape-strong: #db9a6e; --note-pin: #8a4f27; }
+.note-mist     { --note-bg: var(--note-mist-bg);     --note-tape: var(--note-mist-tape);     --note-border: var(--note-mist-border);     --note-fg: var(--note-mist-fg);     --note-muted: var(--note-mist-muted);     --note-tape-strong: #87a4a8; --note-pin: #456266; }
+.note-moss     { --note-bg: var(--note-moss-bg);     --note-tape: var(--note-moss-tape);     --note-border: var(--note-moss-border);     --note-fg: var(--note-moss-fg);     --note-muted: var(--note-moss-muted);     --note-tape-strong: #93aa61; --note-pin: #526a2f; }
+.note-coral    { --note-bg: var(--note-coral-bg);    --note-tape: var(--note-coral-tape);    --note-border: var(--note-coral-border);    --note-fg: var(--note-coral-fg);    --note-muted: var(--note-coral-muted);    --note-tape-strong: #dc8271; --note-pin: #8f4436; }
+.note-clay     { --note-bg: var(--note-clay-bg);     --note-tape: var(--note-clay-tape);     --note-border: var(--note-clay-border);     --note-fg: var(--note-clay-fg);     --note-muted: var(--note-clay-muted);     --note-tape-strong: #b18d6f; --note-pin: #6e5138; }
+.note-stone    { --note-bg: var(--note-stone-bg);    --note-tape: var(--note-stone-tape);    --note-border: var(--note-stone-border);    --note-fg: var(--note-stone-fg);    --note-muted: var(--note-stone-muted);    --note-tape-strong: #a29c95; --note-pin: #5d5852; }
+
+/* 深色态只调投影与纸边：亮纸浮在深画布上需要更实的贴靠影，纸色本身一字不动。 */
+[data-theme='dark'] .note-paper,
+[data-theme='custom'][data-base-theme='dark'] .note-paper {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* 色点：12 色统一在这里给出；色值恒定，深色下同样是真实纸色，方便直接挑颜色。 */
+.note-swatch-butter   { background-color: var(--note-butter-bg); }
+.note-swatch-sakura   { background-color: var(--note-sakura-bg); }
+.note-swatch-mint     { background-color: var(--note-mint-bg); }
+.note-swatch-sky      { background-color: var(--note-sky-bg); }
+.note-swatch-lavender { background-color: var(--note-lavender-bg); }
+.note-swatch-ivory    { background-color: var(--note-ivory-bg); }
+.note-swatch-apricot  { background-color: var(--note-apricot-bg); }
+.note-swatch-mist     { background-color: var(--note-mist-bg); }
+.note-swatch-moss     { background-color: var(--note-moss-bg); }
+.note-swatch-coral    { background-color: var(--note-coral-bg); }
+.note-swatch-clay     { background-color: var(--note-clay-bg); }
+.note-swatch-stone    { background-color: var(--note-stone-bg); }
+
+/* ============ 调色板浮层（3.0-R2-5） ============
+ * 12 个色点不再常驻纸面顶部（两行色点会把标题挤出视线），
+ * 收进卡头一枚「调色板」小键的轻浮层里按需挑色。
+ */
+.note-palette-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--note-muted);
+  border-radius: var(--radius-control);
+  background-color: color-mix(in srgb, var(--note-bg) 72%, var(--note-fg));
+  color: var(--note-fg);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: background-color var(--duration-micro) var(--ease-standard),
+    opacity var(--duration-micro) var(--ease-standard);
+}
+
+.note-palette-trigger:hover,
+.note-palette-trigger[aria-expanded='true'] {
+  opacity: 1;
+  background-color: var(--note-tape);
+}
+
+/* 当前色的小色芯：让「这枚键是调色板」一眼可读，又不用常驻 12 个点。 */
+.note-palette-trigger::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--note-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--note-fg) 28%, transparent);
+}
+
+.note-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 16px);
+  gap: 6px;
+  padding: 8px;
+}
+
+.note-palette .note-swatch {
+  width: 16px;
+  height: 16px;
+  border-color: color-mix(in srgb, var(--text-primary) 22%, transparent);
+}
+
+.note-palette .note-swatch.is-active {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+/* 速记浮层里的置顶便签：同一张纸，但压缩成两行摘要条（不参与便签墙布局）。
+   用双类名提高特异性：scratchpad.css 与 app.css 都会给 `.note-paper` 定 padding，
+   单类名谁后加载谁赢，摘要条会被撑回 22px 的纸面内边距。 */
+.note-paper.note-strip-paper {
+  flex-direction: row;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 5px 7px;
+  gap: 4px;
+  box-shadow: 0 1px 1px rgba(60, 44, 34, 0.14);
+}
+
+.note-strip-paper button { color: var(--note-fg); }
+.note-strip-paper button:hover { background-color: var(--note-tape); }
+
+/* 底部紧凑时间戳：今天 18:12 / 12-08 18:12，悬停出完整创建与修改时间。 */
+.note-stamp {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--note-muted);
+  font-size: var(--fs-count);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+/* 置顶强反馈：实心图钉角标 + 同色系深一阶胶带与描边，和普通便签一眼可分。 */
+.note-paper.is-pinned {
+  border-color: var(--note-pin, var(--note-border));
+  box-shadow:
+    0 0 0 1.5px var(--note-pin, var(--note-border)),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.note-paper.is-pinned .note-tape {
+  width: 92px;
+  height: 18px;
+  background-color: var(--note-tape-strong, var(--note-tape));
+  opacity: 1;
+}
+
+.note-pin-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  color: var(--note-pin, var(--note-fg));
+  background-color: var(--note-bg);
+  box-shadow: 0 0 0 1px var(--note-pin, var(--note-border));
+}
+
+/* 标签：从正文提取，也可在卡片内一键追加。 */
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-tag {
+  max-width: 100%;
+  padding: 0 6px;
+  border: 1px solid var(--note-border);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--note-fg);
+  font-size: var(--fs-count);
+  line-height: 18px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-tag:hover,
+.note-tag.is-active {
+  border-color: var(--note-pin, var(--note-border));
+  background-color: var(--note-tape);
+}
+
+.note-tag-add {
+  border-style: dashed;
+  color: var(--note-muted);
+}
+
+.note-tag-input {
+  width: 84px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 1px solid var(--note-pin, var(--note-border));
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--note-fg);
+  font: inherit;
+  font-size: var(--fs-count);
+  line-height: 18px;
+  outline: none;
+}
+
+.note-tag-input::placeholder {
+  color: var(--note-muted);
+}
+
+/* 拖拽排序：只做视觉状态，排序结果由 sortOrder 持久化。 */
+.note-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tag);
+  background: transparent;
+  color: var(--note-muted);
+  cursor: grab;
+}
+
+.note-drag-handle:hover {
+  background-color: var(--note-tape);
+  color: var(--note-fg);
+}
+
+.note-drag-handle:active {
+  cursor: grabbing;
+}
+
+.note-paper.is-dragging {
+  opacity: 0.5;
+}
+
+.note-paper.is-drop-target {
+  outline: 2px dashed var(--note-pin, var(--note-border));
+  outline-offset: 2px;
+}
+
+.note-paper.is-pinned .note-body {
+  font-weight: 500;
+}

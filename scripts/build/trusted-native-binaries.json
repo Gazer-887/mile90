@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "description": "Reviewed trusted native binary baseline extracted from independent checksum-verified upstream distributions (Electron official zip, npm lockfile SRI packages, voice-input native-deps-manifest, electron-builder pinned NSIS toolset). Read-only during builds and audits; update only via scripts/build/refresh-trusted-native-baseline.mjs.",
+  "platform": "win32",
+  "arch": "x64",
+  "electron": {
+    "version": "44.9.3",
+    "chromiumVersion": "152.0.7977.167",
+    "npmPackageIntegrity": "sha512-Cv9/yMnZxNWsMlIe8T4v//NKHdUvbeyoTJoXE3BIcRxus2meeFaO9h/P3zB5d4cBXum51IgAYrT2QjpIDWKpJA==",
+    "archiveFile": "electron-v44.9.3-win32-x64.zip",
+    "archiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+    "officialReleaseUrl": "https://github.com/electron/electron/releases/tag/v44.9.3",
+    "checksumAnchor": "node_modules/electron/checksums.json"
+  },
+  "npmLockfilePackages": {
+    "@vscode/ripgrep-win32-x64": {
+      "version": "1.18.0",
+      "integrity": "sha512-KNPvtElldqILHdnAetujPaowkNbpqJy3ssIGGN6F6Kve9Qi+nNLI2DN01O83JjCEVQbCzl8Ov3QZ9Eov3BR8Dg=="
+    },
+    "node-pty": {
+      "version": "1.1.0",
+      "integrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg=="
+    }
+  },
+  "pluginNativeManifestPackages": {
+    "sherpa-onnx-win-x64": {
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "version": "1.13.8",
+      "integrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g=="
+    }
+  },
+  "firstPartyOrBuildDerived": [
+    {
+      "path": "九十里路.exe",
+      "provenance": "Derived from official Electron electron.exe patched with Mile90 icon and version metadata by electron-builder during build; verified per build via full fileManifest in artifact-license.json."
+    },
+    {
+      "path": "m90.exe",
+      "provenance": "First-party C# CLI launcher compiled from resources/cli/ during build; verified per build via full fileManifest."
+    },
+    {
+      "path": "mile90.exe",
+      "provenance": "First-party C# CLI launcher compiled from resources/cli/ during build; verified per build via full fileManifest."
+    },
+    {
+      "path": "resources/sandbox/jsll-sandbox-exec.exe",
+      "provenance": "First-party C# sandbox launcher compiled from resources/sandbox/ during build; verified per build via full fileManifest."
+    },
+    {
+      "path": "resources/vault-prompt/jsll-vault-prompt.exe",
+      "provenance": "First-party C# credential prompt compiled from resources/vault-prompt/ during build; verified per build via full fileManifest."
+    },
+    {
+      "path": "Uninstall 九十里路.exe",
+      "provenance": "NSIS uninstaller stub generated at package/install time by electron-builder."
+    }
+  ],
+  "binaries": {
+    "d3dcompiler_47.dll": {
+      "size": 4741488,
+      "sha256": "a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium / ANGLE Direct3D Shader Compiler",
+      "license": "BSD-3-Clause / Microsoft Redistributable",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": true
+    },
+    "dxcompiler.dll": {
+      "size": 25745408,
+      "sha256": "44ee6e9c25c86cac9b5d776464749f5cb72cc5a0bb14f4ab4d699240ddbab003",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium / DirectX Shader Compiler (DXC)",
+      "license": "Apache-2.0 WITH LLVM-exception / NCSA",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": true
+    },
+    "dxil.dll": {
+      "size": 1509760,
+      "sha256": "77e039c905030a641e53658a008b74e90635a5ea9b6b79eabd0f2003bdfca59a",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium / DirectX Intermediate Language Validator",
+      "license": "Apache-2.0 WITH LLVM-exception / NCSA",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": true
+    },
+    "ffmpeg.dll": {
+      "size": 3113472,
+      "sha256": "1f8549b6788a643ec122cffb3016cce4bf194e07ff81ec327fc8aef6231809d6",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium FFmpeg (dynamically linked)",
+      "license": "LGPL-2.1-or-later",
+      "runtimeLgpl": true,
+      "requiredInUnpacked": true
+    },
+    "resources/app.asar.unpacked/node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe": {
+      "size": 5429760,
+      "sha256": "f9dde63498b3193f098355dbec97af99dc4f6b8fa0df5ed04114a03012c042cb",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "@vscode/ripgrep-win32-x64",
+      "packageVersion": "1.18.0",
+      "packageIntegrity": "sha512-KNPvtElldqILHdnAetujPaowkNbpqJy3ssIGGN6F6Kve9Qi+nNLI2DN01O83JjCEVQbCzl8Ov3QZ9Eov3BR8Dg==",
+      "component": "@vscode/ripgrep (BurntSushi/ripgrep)",
+      "license": "MIT / Unlicense",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/build/Release/conpty/OpenConsole.exe": {
+      "size": 1148448,
+      "sha256": "d1fe7faa62f9e955e2ac2371f95d7e5513df4d496255097158f979c94782c5fc",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/build/Release/conpty/conpty.dll": {
+      "size": 109600,
+      "sha256": "7c7430632052ff703540b68371ec43821820aa1335d8e11dfbcd9ff00e9daaed",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/darwin-arm64/pty.node": {
+      "size": 85496,
+      "sha256": "e6457d66f45af3facd02920a5b212164e80fe0bb758afe6e6eab1eceeba3fc9a",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "node-pty native addon",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/darwin-x64/pty.node": {
+      "size": 52864,
+      "sha256": "edab585d5c5c7bf35143a7a53b7d72652e90723b5f9635dfd55b2333f7069198",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "node-pty native addon",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/conpty.node": {
+      "size": 302592,
+      "sha256": "25a06916c5cb1a3aac7acc401424d8e6a6a9e8eea441a3604cd657a0619555cd",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/conpty/OpenConsole.exe": {
+      "size": 1194024,
+      "sha256": "b7763ba27e80d5e84f9e60d1368ec2ddb25dfd10283336c0c9f3f252d35cb2f8",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/conpty/conpty.dll": {
+      "size": 106528,
+      "sha256": "b6cca5f1081111f59e5255eec043d924ebd11a86d09986c0d121b680540b3380",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/conpty_console_list.node": {
+      "size": 122368,
+      "sha256": "fda76b16afb3bf9a4de085c943b5fb4138ecbeb08e8254c09d5555ea5426bd4e",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/pty.node": {
+      "size": 293376,
+      "sha256": "eae1266e3c34f4c7b67a756a6ff342b699847deaf29c944b7a6bed190ec61982",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "node-pty native addon",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/winpty-agent.exe": {
+      "size": 286720,
+      "sha256": "9a5f66fbe444728988f51e8099d0d84c515945a1873dbbbec65aec6e07eac50a",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "winpty (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-arm64/winpty.dll": {
+      "size": 236032,
+      "sha256": "0247b4d007fcb8059cc2221ec41d736fa548246ce1e10256c15c96d1ef6f2e9c",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "winpty (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty.node": {
+      "size": 312320,
+      "sha256": "ee8f4e6f4dad71939eecfda11de249400e34bfefe4c8b48af13f3b5476f4035b",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe": {
+      "size": 1148448,
+      "sha256": "d1fe7faa62f9e955e2ac2371f95d7e5513df4d496255097158f979c94782c5fc",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll": {
+      "size": 109600,
+      "sha256": "7c7430632052ff703540b68371ec43821820aa1335d8e11dfbcd9ff00e9daaed",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node": {
+      "size": 134656,
+      "sha256": "879dd94cfc79f1e263a00077597ae9448a5394b7d193381aaa50d992a1f91090",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/pty.node": {
+      "size": 303104,
+      "sha256": "ae323edd0835ee7b9e18cc96a7b2bb4b8173ff768317d178af2788406feb71ff",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "node-pty native addon",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/winpty-agent.exe": {
+      "size": 307712,
+      "sha256": "0c4834a0ab2a4f8c855a2f1db9b21fa6e5fc324ae8e3c82addd53d503d999825",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "winpty (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/winpty.dll": {
+      "size": 256000,
+      "sha256": "e1cb26d868c954ba26817bedf3e4a5744e4ca2030adf51a7156e5ff2fadb881b",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "winpty (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/third_party/conpty/1.23.251008001/win10-arm64/OpenConsole.exe": {
+      "size": 1194024,
+      "sha256": "b7763ba27e80d5e84f9e60d1368ec2ddb25dfd10283336c0c9f3f252d35cb2f8",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/third_party/conpty/1.23.251008001/win10-arm64/conpty.dll": {
+      "size": 106528,
+      "sha256": "b6cca5f1081111f59e5255eec043d924ebd11a86d09986c0d121b680540b3380",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/third_party/conpty/1.23.251008001/win10-x64/OpenConsole.exe": {
+      "size": 1148448,
+      "sha256": "d1fe7faa62f9e955e2ac2371f95d7e5513df4d496255097158f979c94782c5fc",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/app.asar.unpacked/node_modules/node-pty/third_party/conpty/1.23.251008001/win10-x64/conpty.dll": {
+      "size": 109600,
+      "sha256": "7c7430632052ff703540b68371ec43821820aa1335d8e11dfbcd9ff00e9daaed",
+      "sourceKind": "npm-lockfile-sri",
+      "packageName": "node-pty",
+      "packageVersion": "1.1.0",
+      "packageIntegrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "component": "Microsoft Terminal ConPTY (bundled in node-pty)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/elevate.exe": {
+      "size": 107520,
+      "sha256": "9b1fbf0c11c520ae714af8aa9af12cfd48503eedecd7398d8992ee94d1b4dc37",
+      "sourceKind": "electron-builder-nsis-toolset",
+      "sourceArchive": "nsis-3.0.4.1.7z",
+      "sourceArchiveSha256": "9877df902530f96357d13a7a31ae2b9df67f48b11ffc9a1700a7c961574ec5fa",
+      "sourceUrl": "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z",
+      "component": "jpassing/elevate (electron-builder NSIS)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/official-plugins/voice-input/node_modules/sherpa-onnx-win-x64/onnxruntime.dll": {
+      "size": 17799168,
+      "sha256": "7f66f939a881baf4f46a2216496798edf4a1429878b646d12674aa62f27d8a25",
+      "sourceKind": "plugin-native-deps-manifest",
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "packageName": "sherpa-onnx-win-x64",
+      "packageVersion": "1.13.8",
+      "packageIntegrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "component": "Microsoft ONNX Runtime (bundled in sherpa-onnx)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/official-plugins/voice-input/node_modules/sherpa-onnx-win-x64/onnxruntime_providers_shared.dll": {
+      "size": 104960,
+      "sha256": "551d0e1fe4c227d8542314ba718d52f4379e0c7bfe729a37c59833a884e27b4d",
+      "sourceKind": "plugin-native-deps-manifest",
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "packageName": "sherpa-onnx-win-x64",
+      "packageVersion": "1.13.8",
+      "packageIntegrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "component": "Microsoft ONNX Runtime (bundled in sherpa-onnx)",
+      "license": "MIT",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/official-plugins/voice-input/node_modules/sherpa-onnx-win-x64/sherpa-onnx-c-api.dll": {
+      "size": 4605952,
+      "sha256": "b0801cd8eeead83213c60b92cc004de6f3ac4cd4a9ac7c388c16b97c590f1e99",
+      "sourceKind": "plugin-native-deps-manifest",
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "packageName": "sherpa-onnx-win-x64",
+      "packageVersion": "1.13.8",
+      "packageIntegrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "component": "sherpa-onnx",
+      "license": "Apache-2.0",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/official-plugins/voice-input/node_modules/sherpa-onnx-win-x64/sherpa-onnx-cxx-api.dll": {
+      "size": 259584,
+      "sha256": "e709c46a63e4b84f3862aa0c843a804040b42ea054a398b420142f6c8e58ec77",
+      "sourceKind": "plugin-native-deps-manifest",
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "packageName": "sherpa-onnx-win-x64",
+      "packageVersion": "1.13.8",
+      "packageIntegrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "component": "sherpa-onnx",
+      "license": "Apache-2.0",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "resources/official-plugins/voice-input/node_modules/sherpa-onnx-win-x64/sherpa-onnx.node": {
+      "size": 681984,
+      "sha256": "f5fd562bdc4bea167eee8ac981c6acd88c05cc8d2792b67d8951566818e293ca",
+      "sourceKind": "plugin-native-deps-manifest",
+      "manifestPath": "plugins/voice-input/native-deps-manifest.json",
+      "packageName": "sherpa-onnx-win-x64",
+      "packageVersion": "1.13.8",
+      "packageIntegrity": "sha512-oZF1c9VPOKtMwn83Bboc5XSWL+76BRoyB3eUuVnCknBKxwSULZU2Foia9VHWzU+n4I12rPsP6z6H9Rp1hD9o8g==",
+      "component": "sherpa-onnx",
+      "license": "Apache-2.0",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": false
+    },
+    "vk_swiftshader.dll": {
+      "size": 5520384,
+      "sha256": "cf39bc6f84bef7d721fd9ce934d5e991a5ca4c3cad8c7fcfdf20d3b76c84197d",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium / SwiftShader Vulkan Software Renderer",
+      "license": "Apache-2.0",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": true
+    },
+    "vulkan-1.dll": {
+      "size": 939520,
+      "sha256": "065f458a2e5e7ebcbf31a85788622f59c7b4481bc66af55519a85654d77ba21d",
+      "sourceKind": "electron-official-release-zip",
+      "sourceArchive": "electron-v44.9.3-win32-x64.zip",
+      "sourceArchiveSha256": "41a1ffa0541cb0f2c9b9fe920dd2cef1793ad0ea2ada1a9582958880f4d1b23c",
+      "packageName": "electron",
+      "packageVersion": "44.9.3",
+      "component": "Chromium / Khronos Vulkan Loader",
+      "license": "Apache-2.0",
+      "runtimeLgpl": false,
+      "requiredInUnpacked": true
+    }
+  }
+}

@@ -1,0 +1,4041 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "sources": [
+    {
+      "id": "mile90-public-reference",
+      "title": "Mile90 first-party public model reference",
+      "schemaVersion": 1,
+      "revision": 1,
+      "scope": "Compiled from official public provider API documentation. Contains no account data, credentials, or third-party app configs."
+    },
+    {
+      "id": "deepseek-api-docs",
+      "title": "DeepSeek Models & Pricing Specification",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "scope": "Official model list, context window, max output tokens, and reasoning parameters."
+    },
+    {
+      "id": "openai-api-docs",
+      "title": "OpenAI Models & Capabilities Reference",
+      "url": "https://platform.openai.com/docs/models",
+      "scope": "Official model specifications, context limits, modalities, and Responses reasoning parameters."
+    },
+    {
+      "id": "anthropic-api-docs",
+      "title": "Anthropic Claude Models Overview",
+      "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+      "scope": "Official Claude model IDs, context windows, output limits, and thinking/effort parameters."
+    },
+    {
+      "id": "google-openai-docs",
+      "title": "Google Gemini Models Reference",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "scope": "Official Gemini model specs and OpenAI-compatible endpoint."
+    },
+    {
+      "id": "xai-api-docs",
+      "title": "xAI Grok Models Reference",
+      "url": "https://docs.x.ai/docs/models",
+      "scope": "Official Grok model IDs, context windows, and OpenAI/Responses compatibility."
+    },
+    {
+      "id": "mistral-api-docs",
+      "title": "Mistral Models Overview",
+      "url": "https://docs.mistral.ai/getting-started/models/",
+      "scope": "Official Mistral model specifications and Chat Completions endpoint."
+    },
+    {
+      "id": "openrouter-api-docs",
+      "title": "OpenRouter Models API Reference",
+      "url": "https://openrouter.ai/docs/api-reference/models",
+      "scope": "Official OpenRouter aggregator endpoints and model routing."
+    },
+    {
+      "id": "moonshot-api-docs",
+      "title": "Moonshot / Kimi Models Specification",
+      "url": "https://platform.moonshot.cn/docs/introduction",
+      "scope": "Official Kimi model specs, context windows, and Kimi Code endpoints."
+    },
+    {
+      "id": "zhipu-api-docs",
+      "title": "Zhipu BigModel GLM Models Reference",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7",
+      "scope": "Official GLM model IDs, context windows, and thinking mode parameters."
+    },
+    {
+      "id": "bailian-api-docs",
+      "title": "Alibaba Model Studio (Bailian) Models Reference",
+      "url": "https://help.aliyun.com/zh/model-studio/models",
+      "scope": "Official Qwen / DashScope model specifications and endpoints."
+    },
+    {
+      "id": "ark-api-docs",
+      "title": "Volcengine Ark Models Reference",
+      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "scope": "Official Volcengine Ark model specifications and regional endpoints."
+    },
+    {
+      "id": "minimax-api-docs",
+      "title": "MiniMax Models Introduction",
+      "url": "https://platform.minimax.io/docs/guides/models-intro",
+      "scope": "Official MiniMax text model IDs, context windows, and Anthropic/OpenAI interfaces."
+    },
+    {
+      "id": "xiaomi-mimo-docs",
+      "title": "Xiaomi MiMo Token Plan Models & Tools",
+      "url": "https://mimo.mi.com/static/docs/tokenplan/integration/tools-overview.md",
+      "scope": "Official MiMo Token Plan endpoints and model specifications."
+    },
+    {
+      "id": "stepfun-api-docs",
+      "title": "StepFun Models Overview",
+      "url": "https://platform.stepfun.com/docs/zh/llm/modeloverview",
+      "scope": "Official StepFun model overview and Step Plan endpoints."
+    },
+    {
+      "id": "opencode-api-docs",
+      "title": "OpenCode Go & Zen Documentation",
+      "url": "https://opencode.ai/docs/go/",
+      "scope": "Official OpenCode Go and Zen multi-protocol gateway endpoints."
+    },
+    {
+      "id": "cel-js",
+      "title": "@marcbachmann/cel-js 8.0.0",
+      "url": "https://www.npmjs.com/package/@marcbachmann/cel-js/v/8.0.0",
+      "license": "MIT",
+      "licenseFile": "cel-engine.LICENSE.txt",
+      "scope": "MIT-licensed CEL parser and evaluator restricted to a safe JSON subset."
+    }
+  ],
+  "apiFormats": [
+    {
+      "id": "openai-chat-completions",
+      "label": "OpenAI Chat Completions",
+      "path": "/chat/completions"
+    },
+    {
+      "id": "openai-responses",
+      "label": "OpenAI Responses",
+      "path": "/responses"
+    },
+    {
+      "id": "anthropic-messages",
+      "label": "Anthropic Messages",
+      "path": "/v1/messages"
+    }
+  ],
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "templateId": "deepseek",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.deepseek.com/anthropic",
+      "keyUrl": "https://platform.deepseek.com/api_keys",
+      "modelIds": [
+        "deepseek-flash",
+        "deepseek-v4-pro",
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "templateId": "openai",
+      "apiFormat": "openai-responses",
+      "baseUrl": "https://api.openai.com/v1",
+      "keyUrl": "https://platform.openai.com/api-keys",
+      "modelIds": [
+        "gpt-6-astra",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna",
+        "gpt-5.6",
+        "gpt-5.4",
+        "gpt-5.4-pro",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.3-codex"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "templateId": "anthropic",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "keyUrl": "https://console.anthropic.com/settings/keys",
+      "modelIds": [
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5",
+        "claude-haiku-5-5"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "google-gemini",
+      "name": "Google Gemini",
+      "templateId": "google-gemini",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "keyUrl": "https://aistudio.google.com/apikey",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://ai.google.dev/gemini-api/docs/models"
+      }
+    },
+    {
+      "id": "kimi-moonshot",
+      "name": "Kimi / Moonshot",
+      "templateId": "kimi-moonshot",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.moonshot.cn/anthropic",
+      "keyUrl": "https://platform.moonshot.cn/console/api-keys",
+      "modelIds": [
+        "kimi-k3.1-pro",
+        "kimi-k3",
+        "kimi-k2.6",
+        "kimi-k2.5"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://platform.moonshot.cn/docs/introduction"
+      }
+    },
+    {
+      "id": "zhipu-glm",
+      "name": "Zhipu GLM",
+      "templateId": "zhipu-glm",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "keyUrl": "https://bigmodel.cn/usercenter/apikeys",
+      "modelIds": [
+        "glm-5.3",
+        "glm-5.2",
+        "glm-5.1",
+        "glm-5",
+        "glm-5.3-flash",
+        "glm-4.7",
+        "glm-4.6"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "templateId": "openrouter",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://openrouter.ai/api",
+      "keyUrl": "https://openrouter.ai/settings/keys",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://openrouter.ai/docs/api-reference/models"
+      }
+    },
+    {
+      "id": "ark",
+      "name": "Volcengine Ark",
+      "templateId": "ark",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/compatible",
+      "keyUrl": "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://www.volcengine.com/docs/82379/1330310"
+      }
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "templateId": "xai",
+      "apiFormat": "openai-responses",
+      "baseUrl": "https://api.x.ai/v1",
+      "keyUrl": "https://console.x.ai",
+      "modelIds": [
+        "grok-4.7",
+        "grok-4.6",
+        "grok-4.3"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://docs.x.ai/docs/models"
+      }
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "templateId": "mistral",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "keyUrl": "https://console.mistral.ai/api-keys",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://docs.mistral.ai/getting-started/models/"
+      }
+    },
+    {
+      "id": "bailian",
+      "name": "Alibaba Bailian",
+      "templateId": "bailian",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "keyUrl": "https://bailian.console.aliyun.com/cn-beijing?tab=model",
+      "modelIds": [
+        "qwen3.8-max",
+        "qwen3.7-max",
+        "qwen3-max",
+        "qwen3.7-plus",
+        "qwen3.6-plus",
+        "qwen3.5-plus",
+        "qwen3.8-flash",
+        "qwen3.7-flash",
+        "qwen3.5-flash"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "templateId": "minimax",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.minimaxi.com/anthropic",
+      "keyUrl": "https://platform.minimaxi.com/console/access?tab=api-keys",
+      "modelIds": [
+        "minimax-m3.1-flash",
+        "minimax-m3",
+        "minimax-m2.7",
+        "minimax-m2.5"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://platform.minimax.io/docs/guides/models-intro"
+      }
+    },
+    {
+      "id": "minimax-m-plan",
+      "name": "MiniMax M Plan",
+      "templateId": "minimax-m-plan",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.minimax.cn/anthropic",
+      "keyUrl": "https://platform.minimax.cn/console/plan",
+      "modelIds": [
+        "minimax-m3",
+        "minimax-m2.7"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://platform.minimax.io/docs/m-plan/other-tools.md"
+      }
+    },
+    {
+      "id": "xiaomi-mimo-token-plan",
+      "name": "Xiaomi MiMo Token Plan",
+      "templateId": "xiaomi-mimo-token-plan",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+      "keyUrl": "https://platform.xiaomimimo.com/",
+      "modelIds": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://mimo.mi.com/static/docs/tokenplan/integration/tools-overview.md"
+      }
+    },
+    {
+      "id": "kimi-code",
+      "name": "Kimi Code Membership",
+      "templateId": "kimi-code",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://api.kimi.com/coding/v1",
+      "keyUrl": "https://www.kimi.com/code/console",
+      "modelIds": [
+        "kimi-k2.7-code"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://www.kimi.com/code/docs/"
+      }
+    },
+    {
+      "id": "bailian-token-plan",
+      "name": "Bailian Token Plan",
+      "templateId": "bailian-token-plan",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "keyUrl": "https://bailian.console.aliyun.com/cn-beijing?tab=model",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+      }
+    },
+    {
+      "id": "step-plan",
+      "name": "StepFun Step Plan",
+      "templateId": "step-plan",
+      "apiFormat": "anthropic-messages",
+      "baseUrl": "https://api.stepfun.com/step_plan",
+      "keyUrl": "https://platform.stepfun.com/interface-key",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://platform.stepfun.com/docs/zh/llm/modeloverview"
+      }
+    },
+    {
+      "id": "opencode-go",
+      "name": "OpenCode Go",
+      "templateId": "opencode-go",
+      "apiFormat": "openai-responses",
+      "baseUrl": "https://opencode.ai/zen/go/v1",
+      "keyUrl": "https://opencode.ai/auth",
+      "modelIds": [],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://opencode.ai/docs/go/"
+      }
+    },
+    {
+      "id": "bailian-intl",
+      "name": "Alibaba Bailian International",
+      "templateId": "bailian-intl",
+      "apiFormat": "openai-chat-completions",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "keyUrl": "https://modelstudio.console.aliyun.com/ap-southeast-1?tab=dashboard",
+      "modelIds": [
+        "qwen3.8-max",
+        "qwen3.7-plus",
+        "qwen3.8-flash"
+      ],
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek:deepseek-flash",
+      "name": "deepseek-flash",
+      "modelId": "deepseek-flash",
+      "providerId": "deepseek",
+      "templateId": "deepseek",
+      "baseUrl": "https://api.deepseek.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.providerSiteRules[0]",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 384000,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "high",
+        "max"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "deepseek-flash",
+        "baseUrl": "https://api.deepseek.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "deepseek",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[1]",
+          "mile90.modelConfigRules.modelApiRules[1]",
+          "mile90.modelConfigRules.providerSiteRules[0]"
+        ],
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    {
+      "id": "deepseek:deepseek-v4-pro",
+      "name": "deepseek-v4-pro",
+      "modelId": "deepseek-v4-pro",
+      "providerId": "deepseek",
+      "templateId": "deepseek",
+      "baseUrl": "https://api.deepseek.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.providerSiteRules[0]",
+      "contextWindow": 256000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "high",
+        "max"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "deepseek-v4-pro",
+        "baseUrl": "https://api.deepseek.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "deepseek",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[2]",
+          "mile90.modelConfigRules.modelApiRules[1]",
+          "mile90.modelConfigRules.providerSiteRules[0]"
+        ],
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    {
+      "id": "deepseek:deepseek-chat",
+      "name": "deepseek-chat",
+      "modelId": "deepseek-chat",
+      "providerId": "deepseek",
+      "templateId": "deepseek",
+      "baseUrl": "https://api.deepseek.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.providerSiteRules[0]",
+      "contextWindow": 128000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "deepseek-chat",
+        "baseUrl": "https://api.deepseek.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "deepseek",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[3]",
+          "mile90.modelConfigRules.modelApiRules[1]",
+          "mile90.modelConfigRules.providerSiteRules[0]"
+        ],
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    {
+      "id": "deepseek:deepseek-reasoner",
+      "name": "deepseek-reasoner",
+      "modelId": "deepseek-reasoner",
+      "providerId": "deepseek",
+      "templateId": "deepseek",
+      "baseUrl": "https://api.deepseek.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.providerSiteRules[0]",
+      "contextWindow": 128000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "deepseek-reasoner",
+        "baseUrl": "https://api.deepseek.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "deepseek",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[3]",
+          "mile90.modelConfigRules.modelApiRules[1]",
+          "mile90.modelConfigRules.providerSiteRules[0]"
+        ],
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    },
+    {
+      "id": "openai:gpt-6-astra",
+      "name": "gpt-6-astra",
+      "modelId": "gpt-6-astra",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-6-astra",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelRules[5]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-6.1-sol",
+      "name": "gpt-6.1-sol",
+      "modelId": "gpt-6.1-sol",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-6.1-sol",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-6.1-terra",
+      "name": "gpt-6.1-terra",
+      "modelId": "gpt-6.1-terra",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-6.1-terra",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-6-luna",
+      "name": "gpt-6-luna",
+      "modelId": "gpt-6-luna",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-6-luna",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.6-sol",
+      "name": "gpt-5.6-sol",
+      "modelId": "gpt-5.6-sol",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.6-sol",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.6-terra",
+      "name": "gpt-5.6-terra",
+      "modelId": "gpt-5.6-terra",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.6-terra",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.6-luna",
+      "name": "gpt-5.6-luna",
+      "modelId": "gpt-5.6-luna",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.6-luna",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.6",
+      "name": "gpt-5.6",
+      "modelId": "gpt-5.6",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.6",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.4",
+      "name": "gpt-5.4",
+      "modelId": "gpt-5.4",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.4",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.4-pro",
+      "name": "gpt-5.4-pro",
+      "modelId": "gpt-5.4-pro",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.4-pro",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.4-mini",
+      "name": "gpt-5.4-mini",
+      "modelId": "gpt-5.4-mini",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.4-mini",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.4-nano",
+      "name": "gpt-5.4-nano",
+      "modelId": "gpt-5.4-nano",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.4-nano",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "openai:gpt-5.3-codex",
+      "name": "gpt-5.3-codex",
+      "modelId": "gpt-5.3-codex",
+      "providerId": "openai",
+      "templateId": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "gpt-5.3-codex",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "openai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[4]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://platform.openai.com/docs/models"
+      }
+    },
+    {
+      "id": "anthropic:claude-fable-5-1",
+      "name": "claude-fable-5-1",
+      "modelId": "claude-fable-5-1",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-fable-5-1",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[6]",
+          "mile90.modelConfigRules.modelApiRules[0]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-fable-5",
+      "name": "claude-fable-5",
+      "modelId": "claude-fable-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-fable-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[6]",
+          "mile90.modelConfigRules.modelApiRules[0]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-opus-5-5",
+      "name": "claude-opus-5-5",
+      "modelId": "claude-opus-5-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-opus-5-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[0]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-opus-5",
+      "name": "claude-opus-5",
+      "modelId": "claude-opus-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-opus-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[0]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-opus-4-8",
+      "name": "claude-opus-4-8",
+      "modelId": "claude-opus-4-8",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": true
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-opus-4-8",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[0]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-sonnet-5-5",
+      "name": "claude-sonnet-5-5",
+      "modelId": "claude-sonnet-5-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-sonnet-5-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-sonnet-5",
+      "name": "claude-sonnet-5",
+      "modelId": "claude-sonnet-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-sonnet-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "anthropic:claude-haiku-5-5",
+      "name": "claude-haiku-5-5",
+      "modelId": "claude-haiku-5-5",
+      "providerId": "anthropic",
+      "templateId": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "inputModalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": true,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "claude-haiku-5-5",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiFormat": "anthropic-messages",
+        "templateId": "anthropic",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[7]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://docs.claude.com/en/docs/about-claude/models/overview"
+      }
+    },
+    {
+      "id": "kimi-moonshot:kimi-k3.1-pro",
+      "name": "kimi-k3.1-pro",
+      "modelId": "kimi-k3.1-pro",
+      "providerId": "kimi-moonshot",
+      "templateId": "kimi-moonshot",
+      "baseUrl": "https://api.moonshot.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "kimi-k3.1-pro",
+        "baseUrl": "https://api.moonshot.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "kimi-moonshot",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[9]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.moonshot.cn/docs/introduction"
+      }
+    },
+    {
+      "id": "kimi-moonshot:kimi-k3",
+      "name": "kimi-k3",
+      "modelId": "kimi-k3",
+      "providerId": "kimi-moonshot",
+      "templateId": "kimi-moonshot",
+      "baseUrl": "https://api.moonshot.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "kimi-k3",
+        "baseUrl": "https://api.moonshot.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "kimi-moonshot",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[9]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.moonshot.cn/docs/introduction"
+      }
+    },
+    {
+      "id": "kimi-moonshot:kimi-k2.6",
+      "name": "kimi-k2.6",
+      "modelId": "kimi-k2.6",
+      "providerId": "kimi-moonshot",
+      "templateId": "kimi-moonshot",
+      "baseUrl": "https://api.moonshot.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "kimi-k2.6",
+        "baseUrl": "https://api.moonshot.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "kimi-moonshot",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[9]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.moonshot.cn/docs/introduction"
+      }
+    },
+    {
+      "id": "kimi-moonshot:kimi-k2.5",
+      "name": "kimi-k2.5",
+      "modelId": "kimi-k2.5",
+      "providerId": "kimi-moonshot",
+      "templateId": "kimi-moonshot",
+      "baseUrl": "https://api.moonshot.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "kimi-k2.5",
+        "baseUrl": "https://api.moonshot.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "kimi-moonshot",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[9]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.moonshot.cn/docs/introduction"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-5.3",
+      "name": "glm-5.3",
+      "modelId": "glm-5.3",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-5.3",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-5.2",
+      "name": "glm-5.2",
+      "modelId": "glm-5.2",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-5.2",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-5.1",
+      "name": "glm-5.1",
+      "modelId": "glm-5.1",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-5.1",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-5",
+      "name": "glm-5",
+      "modelId": "glm-5",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-5",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-5.3-flash",
+      "name": "glm-5.3-flash",
+      "modelId": "glm-5.3-flash",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-5.3-flash",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-4.7",
+      "name": "glm-4.7",
+      "modelId": "glm-4.7",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-4.7",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "zhipu-glm:glm-4.6",
+      "name": "glm-4.6",
+      "modelId": "glm-4.6",
+      "providerId": "zhipu-glm",
+      "templateId": "zhipu-glm",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 200000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "glm-4.6",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "zhipu-glm",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[10]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7"
+      }
+    },
+    {
+      "id": "xai:grok-4.7",
+      "name": "grok-4.7",
+      "modelId": "grok-4.7",
+      "providerId": "xai",
+      "templateId": "xai",
+      "baseUrl": "https://api.x.ai/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 256000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "grok-4.7",
+        "baseUrl": "https://api.x.ai/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "xai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[13]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://docs.x.ai/docs/models"
+      }
+    },
+    {
+      "id": "xai:grok-4.6",
+      "name": "grok-4.6",
+      "modelId": "grok-4.6",
+      "providerId": "xai",
+      "templateId": "xai",
+      "baseUrl": "https://api.x.ai/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 256000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "grok-4.6",
+        "baseUrl": "https://api.x.ai/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "xai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[13]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://docs.x.ai/docs/models"
+      }
+    },
+    {
+      "id": "xai:grok-4.3",
+      "name": "grok-4.3",
+      "modelId": "grok-4.3",
+      "providerId": "xai",
+      "templateId": "xai",
+      "baseUrl": "https://api.x.ai/v1",
+      "apiFormat": "openai-responses",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[3]",
+      "contextWindow": 256000,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningMap": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_output_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "grok-4.3",
+        "baseUrl": "https://api.x.ai/v1",
+        "apiFormat": "openai-responses",
+        "templateId": "xai",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[13]",
+          "mile90.modelConfigRules.modelApiRules[3]"
+        ],
+        "docUrl": "https://docs.x.ai/docs/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.8-max",
+      "name": "qwen3.8-max",
+      "modelId": "qwen3.8-max",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.8-max",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.7-max",
+      "name": "qwen3.7-max",
+      "modelId": "qwen3.7-max",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.7-max",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3-max",
+      "name": "qwen3-max",
+      "modelId": "qwen3-max",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3-max",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.7-plus",
+      "name": "qwen3.7-plus",
+      "modelId": "qwen3.7-plus",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.7-plus",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.6-plus",
+      "name": "qwen3.6-plus",
+      "modelId": "qwen3.6-plus",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.6-plus",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.5-plus",
+      "name": "qwen3.5-plus",
+      "modelId": "qwen3.5-plus",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.5-plus",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.8-flash",
+      "name": "qwen3.8-flash",
+      "modelId": "qwen3.8-flash",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.8-flash",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.7-flash",
+      "name": "qwen3.7-flash",
+      "modelId": "qwen3.7-flash",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.7-flash",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian:qwen3.5-flash",
+      "name": "qwen3.5-flash",
+      "modelId": "qwen3.5-flash",
+      "providerId": "bailian",
+      "templateId": "bailian",
+      "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.5-flash",
+        "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "bailian",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "minimax:minimax-m3.1-flash",
+      "name": "minimax-m3.1-flash",
+      "modelId": "minimax-m3.1-flash",
+      "providerId": "minimax",
+      "templateId": "minimax",
+      "baseUrl": "https://api.minimaxi.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m3.1-flash",
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/guides/models-intro"
+      }
+    },
+    {
+      "id": "minimax:minimax-m3",
+      "name": "minimax-m3",
+      "modelId": "minimax-m3",
+      "providerId": "minimax",
+      "templateId": "minimax",
+      "baseUrl": "https://api.minimaxi.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m3",
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/guides/models-intro"
+      }
+    },
+    {
+      "id": "minimax:minimax-m2.7",
+      "name": "minimax-m2.7",
+      "modelId": "minimax-m2.7",
+      "providerId": "minimax",
+      "templateId": "minimax",
+      "baseUrl": "https://api.minimaxi.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m2.7",
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/guides/models-intro"
+      }
+    },
+    {
+      "id": "minimax:minimax-m2.5",
+      "name": "minimax-m2.5",
+      "modelId": "minimax-m2.5",
+      "providerId": "minimax",
+      "templateId": "minimax",
+      "baseUrl": "https://api.minimaxi.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m2.5",
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/guides/models-intro"
+      }
+    },
+    {
+      "id": "minimax-m-plan:minimax-m3",
+      "name": "minimax-m3",
+      "modelId": "minimax-m3",
+      "providerId": "minimax-m-plan",
+      "templateId": "minimax-m-plan",
+      "baseUrl": "https://api.minimax.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m3",
+        "baseUrl": "https://api.minimax.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax-m-plan",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/m-plan/other-tools.md"
+      }
+    },
+    {
+      "id": "minimax-m-plan:minimax-m2.7",
+      "name": "minimax-m2.7",
+      "modelId": "minimax-m2.7",
+      "providerId": "minimax-m-plan",
+      "templateId": "minimax-m-plan",
+      "baseUrl": "https://api.minimax.cn/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 204800,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": false,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "minimax-m2.7",
+        "baseUrl": "https://api.minimax.cn/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "minimax-m-plan",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[12]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://platform.minimax.io/docs/m-plan/other-tools.md"
+      }
+    },
+    {
+      "id": "xiaomi-mimo-token-plan:mimo-v2.6-pro",
+      "name": "mimo-v2.6-pro",
+      "modelId": "mimo-v2.6-pro",
+      "providerId": "xiaomi-mimo-token-plan",
+      "templateId": "xiaomi-mimo-token-plan",
+      "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 131072,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "mimo-v2.6-pro",
+        "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "xiaomi-mimo-token-plan",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[14]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://mimo.mi.com/static/docs/tokenplan/integration/tools-overview.md"
+      }
+    },
+    {
+      "id": "xiaomi-mimo-token-plan:mimo-v2.6-flash",
+      "name": "mimo-v2.6-flash",
+      "modelId": "mimo-v2.6-flash",
+      "providerId": "xiaomi-mimo-token-plan",
+      "templateId": "xiaomi-mimo-token-plan",
+      "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+      "apiFormat": "anthropic-messages",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[1]",
+      "contextWindow": 131072,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }",
+      "maxOutputTokensMap": "{'max_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "mimo-v2.6-flash",
+        "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+        "apiFormat": "anthropic-messages",
+        "templateId": "xiaomi-mimo-token-plan",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[14]",
+          "mile90.modelConfigRules.modelApiRules[1]"
+        ],
+        "docUrl": "https://mimo.mi.com/static/docs/tokenplan/integration/tools-overview.md"
+      }
+    },
+    {
+      "id": "kimi-code:kimi-k2.7-code",
+      "name": "kimi-k2.7-code",
+      "modelId": "kimi-k2.7-code",
+      "providerId": "kimi-code",
+      "templateId": "kimi-code",
+      "baseUrl": "https://api.kimi.com/coding/v1",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "kimi-k2.7-code",
+        "baseUrl": "https://api.kimi.com/coding/v1",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "kimi-code",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[9]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://www.kimi.com/code/docs/"
+      }
+    },
+    {
+      "id": "bailian-intl:qwen3.8-max",
+      "name": "qwen3.8-max",
+      "modelId": "qwen3.8-max",
+      "providerId": "bailian-intl",
+      "templateId": "bailian-intl",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.8-max",
+        "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "bailian-intl",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian-intl:qwen3.7-plus",
+      "name": "qwen3.7-plus",
+      "modelId": "qwen3.7-plus",
+      "providerId": "bailian-intl",
+      "templateId": "bailian-intl",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.7-plus",
+        "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "bailian-intl",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    },
+    {
+      "id": "bailian-intl:qwen3.8-flash",
+      "name": "qwen3.8-flash",
+      "modelId": "qwen3.8-flash",
+      "providerId": "bailian-intl",
+      "templateId": "bailian-intl",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiFormat": "openai-chat-completions",
+      "matched": true,
+      "ruleId": "mile90.modelConfigRules.modelApiRules[2]",
+      "contextWindow": 262144,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "capabilities": {
+        "toolCall": true,
+        "jsonSchemaOutput": true,
+        "nativeWebSearch": false,
+        "midConversationSystem": false
+      },
+      "reasoningLevels": [
+        "disabled",
+        "enabled"
+      ],
+      "reasoningMap": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}",
+      "maxOutputTokensMap": "{'max_completion_tokens': maxOutputTokens}",
+      "defaults": {
+        "reasoningLevel": null,
+        "maxOutputTokens": null
+      },
+      "source": {
+        "sourceId": "mile90-public-reference",
+        "revision": 1,
+        "modelId": "qwen3.8-flash",
+        "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "apiFormat": "openai-chat-completions",
+        "templateId": "bailian-intl",
+        "verifiedBy": "template-listed",
+        "rulePaths": [
+          "mile90.modelConfigRules.modelRules[0]",
+          "mile90.modelConfigRules.modelRules[11]",
+          "mile90.modelConfigRules.modelApiRules[2]"
+        ],
+        "docUrl": "https://help.aliyun.com/zh/model-studio/models"
+      }
+    }
+  ],
+  "rawRules": {
+    "modelRules": [
+      {
+        "modelMatch": ".*",
+        "config": {
+          "enabled": true,
+          "properties": {
+            "contextWindow": 128000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": false,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          }
+        }
+      },
+      {
+        "modelMatch": "deepseek-flash",
+        "config": {
+          "properties": {
+            "contextWindow": 1000000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": false,
+            "supportsNativeWebSearch": true,
+            "supportsMidConversationSystem": true
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 384000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "deepseek-v4-pro",
+        "config": {
+          "properties": {
+            "contextWindow": 256000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": true,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 65536
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "deepseek-(?:chat|reasoner)",
+        "config": {
+          "properties": {
+            "contextWindow": 128000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 64000
+            }
+          }
+        },
+        "docUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      {
+        "modelMatch": "gpt-6\\.1-sol|gpt-6\\.1-terra|gpt-6-luna|gpt-5\\.6-sol|gpt-5\\.6-terra|gpt-5\\.6-luna|gpt-5\\.6|gpt-5\\.4|gpt-5\\.4-pro|gpt-5\\.4-mini|gpt-5\\.4-nano|gpt-5\\.3-codex",
+        "config": {
+          "properties": {
+            "contextWindow": 400000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": true
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 128000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "gpt-6-astra",
+        "config": {
+          "properties": {
+            "contextWindow": 1050000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": true
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 128000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "claude-fable-5-1|claude-fable-5",
+        "config": {
+          "properties": {
+            "contextWindow": 1000000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": true
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": true,
+            "supportsMidConversationSystem": true
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 128000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "claude-opus-5-5|claude-opus-5|claude-opus-4-8|claude-sonnet-5-5|claude-sonnet-5|claude-haiku-5-5",
+        "config": {
+          "properties": {
+            "contextWindow": 200000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": true
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": true,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 64000
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "gemini-2\\.5-(?:pro|flash)",
+        "config": {
+          "properties": {
+            "contextWindow": 1048576,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": true
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": true,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 65536
+            }
+          }
+        },
+        "docUrl": "https://ai.google.dev/gemini-api/docs/models"
+      },
+      {
+        "modelMatch": "kimi-k3\\.1-pro|kimi-k3|kimi-k2\\.6|kimi-k2\\.5|kimi-k2\\.7-code",
+        "config": {
+          "properties": {
+            "contextWindow": 262144,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 32768
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "glm-5\\.3|glm-5\\.2|glm-5\\.1|glm-5|glm-5\\.3-flash|glm-4\\.7|glm-4\\.6",
+        "config": {
+          "properties": {
+            "contextWindow": 200000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 65536
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "qwen3\\.8-max|qwen3\\.7-max|qwen3-max|qwen3\\.7-plus|qwen3\\.6-plus|qwen3\\.5-plus|qwen3\\.8-flash|qwen3\\.7-flash|qwen3\\.5-flash",
+        "config": {
+          "properties": {
+            "contextWindow": 262144,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 32768
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "minimax-m3\\.1-flash|minimax-m3|minimax-m2\\.7|minimax-m2\\.5",
+        "config": {
+          "properties": {
+            "contextWindow": 204800,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": false,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 65536
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "grok-4\\.7|grok-4\\.6|grok-4\\.3",
+        "config": {
+          "properties": {
+            "contextWindow": 256000,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": true,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 65536
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "mimo-v2\\.6-pro|mimo-v2\\.6-flash",
+        "config": {
+          "properties": {
+            "contextWindow": 131072,
+            "inputFormat": {
+              "supportsText": true,
+              "supportsImage": false,
+              "supportsVideo": false,
+              "supportsAudio": false,
+              "supportsPdf": false
+            },
+            "supportsToolCall": true,
+            "supportsJsonSchemaOutput": true,
+            "supportsNativeWebSearch": false,
+            "supportsMidConversationSystem": false
+          },
+          "optionSpecs": {
+            "reasoningLevel": {
+              "values": [
+                "disabled",
+                "enabled"
+              ]
+            },
+            "maxOutputTokens": {
+              "max": 32768
+            }
+          }
+        }
+      }
+    ],
+    "modelApiRules": [
+      {
+        "modelMatch": ".*claude-(?:opus-(?:4[.-]8|5)|(?:fable|mythos)-5(?:[.-]1)?).*",
+        "apiTypeMatch": "anthropic-messages",
+        "config": {
+          "properties": {
+            "supportsMidConversationSystem": true
+          }
+        }
+      },
+      {
+        "modelMatch": ".*",
+        "apiTypeMatch": "anthropic-messages",
+        "config": {
+          "optionSpecs": {
+            "reasoningLevel": {
+              "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+            },
+            "maxOutputTokens": {
+              "map": "{'max_tokens': maxOutputTokens}"
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": ".*",
+        "apiTypeMatch": "openai-chat-completions",
+        "config": {
+          "optionSpecs": {
+            "reasoningLevel": {
+              "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}"
+            },
+            "maxOutputTokens": {
+              "map": "{'max_completion_tokens': maxOutputTokens}"
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": ".*",
+        "apiTypeMatch": "openai-responses",
+        "config": {
+          "optionSpecs": {
+            "reasoningLevel": {
+              "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}"
+            },
+            "maxOutputTokens": {
+              "map": "{'max_output_tokens': maxOutputTokens}"
+            }
+          }
+        }
+      }
+    ],
+    "providerSiteRules": [
+      {
+        "modelMatch": "deepseek-.*",
+        "apiTypeMatch": "anthropic-messages",
+        "baseUrlMatch": "https://api\\.deepseek\\.com/anthropic/?",
+        "config": {
+          "optionSpecs": {
+            "reasoningLevel": {
+              "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+            }
+          }
+        }
+      },
+      {
+        "modelMatch": "deepseek-.*",
+        "apiTypeMatch": "openai-chat-completions",
+        "baseUrlMatch": "https://api\\.deepseek\\.com(?:/v1)?/?",
+        "config": {
+          "optionSpecs": {
+            "reasoningLevel": {
+              "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"reasoning_effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n    }"
+            }
+          }
+        }
+      }
+    ],
+    "templateModelRules": [
+      {
+        "templateId": "openrouter",
+        "modelId": "anthropic/claude-opus-4.7",
+        "config": {
+          "enabled": true
+        }
+      },
+      {
+        "templateId": "openrouter",
+        "modelId": "anthropic/claude-opus-4.6",
+        "config": {
+          "enabled": true
+        }
+      },
+      {
+        "templateId": "openrouter",
+        "modelId": "anthropic/claude-opus-4.5",
+        "config": {
+          "enabled": true
+        }
+      },
+      {
+        "templateId": "openrouter",
+        "modelId": "anthropic/claude-sonnet-4.6",
+        "config": {
+          "enabled": true
+        }
+      },
+      {
+        "templateId": "openrouter",
+        "modelId": "anthropic/claude-sonnet-4.5",
+        "config": {
+          "enabled": true
+        }
+      }
+    ],
+    "templates": [
+      {
+        "templateId": "deepseek-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://api.deepseek.com"
+      },
+      {
+        "templateId": "deepseek-responses",
+        "apiFormat": "openai-responses",
+        "baseUrl": "https://api.deepseek.com"
+      },
+      {
+        "templateId": "openai-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://api.openai.com/v1"
+      },
+      {
+        "templateId": "moonshot-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://api.moonshot.cn/v1"
+      },
+      {
+        "templateId": "zhipu-anthropic",
+        "apiFormat": "anthropic-messages",
+        "baseUrl": "https://open.bigmodel.cn/api/anthropic"
+      },
+      {
+        "templateId": "bailian-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      },
+      {
+        "templateId": "openrouter-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://openrouter.ai/api/v1"
+      },
+      {
+        "templateId": "openrouter-responses",
+        "apiFormat": "openai-responses",
+        "baseUrl": "https://openrouter.ai/api/v1"
+      },
+      {
+        "templateId": "opencode-go-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
+      },
+      {
+        "templateId": "opencode-go-messages",
+        "apiFormat": "anthropic-messages",
+        "baseUrl": "https://opencode.ai/inference/go/anthropic"
+      },
+      {
+        "templateId": "opencode-zen-chat",
+        "apiFormat": "openai-chat-completions",
+        "baseUrl": "https://opencode.ai/zen/v1"
+      },
+      {
+        "templateId": "opencode-zen-responses",
+        "apiFormat": "openai-responses",
+        "baseUrl": "https://opencode.ai/zen/v1"
+      },
+      {
+        "templateId": "opencode-zen-messages",
+        "apiFormat": "anthropic-messages",
+        "baseUrl": "https://opencode.ai/zen"
+      }
+    ]
+  },
+  "semantics": {
+    "match": "modelMatch full-string case-insensitive; apiTypeMatch and baseUrlMatch full-string case-sensitive; URLs normalized without trailing slash.",
+    "publicOverlayOrder": [
+      "modelRules",
+      "modelApiRules",
+      "providerSiteRules",
+      "templateModelRules"
+    ],
+    "merge": "Recursive object overlay with explicit null clearing; request patch follows RFC 7396 JSON Merge Patch.",
+    "unknown": "Only explicitly cataloged models or exact literal rules can be verified; family regexes and wildcard rules never verify unlisted models, which resolve to matched=false and null capability fields across official, local, and custom endpoints."
+  }
+}

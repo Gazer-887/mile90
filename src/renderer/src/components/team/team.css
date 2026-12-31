@@ -1,0 +1,238 @@
+/*
+ * 团队看板与徽章的局部样式（M4 切片 7 · v3 平级标签重构）。
+ *
+ * 颜色一律走 tokens.css 的语义令牌，本文件不出现 hex（Design.md §3）。
+ */
+
+/* ---------------------------------------------------------------- 徽章六态 */
+
+.team-badge {
+  background: var(--bg-subtle);
+  border-style: solid;
+  transition:
+    opacity var(--duration-micro) var(--ease-standard),
+    transform var(--duration-micro) var(--ease-standard);
+}
+
+/* 干活中：呼吸光环（描边色、向外一圈），不改变徽章本体尺寸。 */
+.team-badge-breathe {
+  position: absolute;
+  inset: -4px;
+  border-radius: 7px;
+  border: 1.5px solid currentColor;
+  animation: team-breathe 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 等你拍板：徽章轻跳（不是整行抖），旁边还有 ! 角标兜底。 */
+.team-badge-hop {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  animation: team-hop 1.1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 角标基底：右上角、压在徽章之上、带一圈底色描边把它从徽章里「抠」出来。 */
+.team-badge-corner {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--bg-elevated);
+  font-weight: 700;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.team-badge-corner--ask {
+  background: var(--status-ask);
+  color: var(--accent-fg);
+}
+
+.team-badge-alert {
+  animation: team-ask-pop 1.6s ease-in-out infinite;
+}
+
+.team-badge-corner--peer {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+.team-badge-corner--success {
+  background: var(--status-success);
+  color: var(--accent-fg);
+}
+
+.team-badge-corner--danger {
+  background: var(--status-danger);
+  color: var(--accent-fg);
+}
+
+.team-badge-corner--stop {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.team-badge-stop-mark {
+  display: block;
+  border-radius: 1px;
+  background: var(--text-muted);
+}
+
+@keyframes team-breathe {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes team-hop {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(-3px);
+  }
+  90% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes team-ask-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* ---------------------------------------------------------------- v3 看板顶栏与水平标签 */
+
+.team-board-col {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.team-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--status-success);
+  flex: none;
+}
+
+.team-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  opacity: 0.5;
+  animation: team-live-ping 2.4s var(--ease-standard) infinite;
+}
+
+@keyframes team-live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- 留言与成员行 */
+
+.team-msg-body--clamped {
+  max-height: 6.5em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, var(--text-primary) 58%, transparent);
+  mask-image: linear-gradient(to bottom, var(--text-primary) 58%, transparent);
+}
+
+.team-member-brief {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-height: 3em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 减少动态：全部静止，只留角标——角标本身承载信息，不靠动画。 */
+@media (prefers-reduced-motion: reduce) {
+  .team-badge-breathe,
+  .team-badge-hop,
+  .team-badge-alert,
+  .team-live-dot::after {
+    animation: none !important;
+  }
+  .team-badge-breathe {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+[data-reduced-motion='true'] .team-badge-breathe,
+[data-reduced-motion='true'] .team-badge-hop,
+[data-reduced-motion='true'] .team-badge-alert,
+[data-reduced-motion='true'] .team-live-dot::after {
+  animation: none !important;
+}
+
+[data-reduced-motion='true'] .team-badge-breathe {
+  opacity: 0.5;
+  transform: none;
+}
+
+/* 叙述者沙箱 iframe：固定高度、随容器收窄，内部自滚。 */
+.team-sandbox-frame {
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--bg-island);
+}
+
+/* 关系图 svg 跟着容器走。 */
+.team-graph-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 频道条：横向滚、隐藏滑块，滚轮横滚由 handleHorizontalWheel 接管。 */
+.team-channel-strip {
+  scrollbar-width: none;
+}
+
+.team-channel-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* 胶囊摘要：最后才截断（截断优先级 diff → 徽章 → 摘要）。 */
+.team-capsule-summary {
+  min-width: 6ch;
+}

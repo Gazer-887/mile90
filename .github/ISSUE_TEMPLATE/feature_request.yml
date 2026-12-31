@@ -1,0 +1,48 @@
+name: 功能建议 / Feature Request
+description: 提出新能力、交互改进或工程建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出改进建议。请结合真实使用场景说明问题，避免仅粘贴无上下文的竞品清单。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 相关模块（Area）
+      options:
+        - 桌面工作台 UI 与交互
+        - 内核与工具（MileCore）
+        - 模型接入 / BYOK / 路由
+        - 记忆与 ACE 复盘
+        - 权限 / 沙箱 / 安全透明
+        - m90 CLI / TUI
+        - 官方插件 / MCP / 技能生态
+        - 文档 / 评测 / 开发者体验
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题（Problem Statement）
+      description: 描述你当前遇到的不便或缺少的能力，以及发生场景。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案（Proposed Solution）
+      description: 说明理想行为、边界条件（如取消、失败、无权限时如何表现）以及是否需要保持默认关闭。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案或取舍考量（可选）
+      description: 如已知现有实现、开源参考或潜在成本/风险，欢迎补充。

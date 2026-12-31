@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "disk-cleanup",
+  "name": "透明磁盘体检与清理",
+  "version": "1.0.0",
+  "kind": "capability",
+  "entry": "index.mjs",
+  "icon": "hard-drive",
+  "description": "扫描常见缓存与休眠开发目录，逐项确认后经系统回收站清理；对符号链接、硬链接、应用数据与被中途替换的目录一律只读或拒绝。",
+  "capabilities": ["agent:tools", "ui:slot"],
+  "permissions": ["fs:read", "fs:trash", "process:win32-probe"],
+  "slots": ["workbench.tab"],
+  "uiSlots": [
+    {
+      "id": "disk-cleanup-panel",
+      "slot": "workbench.tab",
+      "title": "磁盘体检与清理",
+      "uiKind": "action-checklist-panel",
+      "icon": "hard-drive",
+      "invokeMethod": "scanDisk",
+      "executeMethod": "executeCleanup",
+      "deepScanMethod": "scanDirectory"
+    }
+  ],
+  "agentTools": [
+    {
+      "name": "scan_disk",
+      "description": "只读扫描磁盘可清理项。快速模式检查非保护区中的已知缓存和临时目录；深度模式需要 targetDir，识别其直接子项中的已知缓存、休眠开发目录和旧安装包。返回 30 分钟内有效的清理计划 planId。",
+      "invokeMethod": "scanDisk",
+      "readOnly": true,
+      "timeoutMs": 45000,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": ["quick", "deep"],
+            "description": "扫描模式，缺省为快速扫描。"
+          },
+          "targetDir": {
+            "type": "string",
+            "description": "深度模式的绝对目录路径。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "clean_disk_plan",
+      "description": "执行此前扫描计划中勾选的清理项，只处理该计划内的条目；默认移入系统回收站，回收站配额不足时会先要求你确认，只有安全缓存项在你确认永久删除后才会直接删除。",
+      "invokeMethod": "executeCleanup",
+      "readOnly": false,
+      "requireExplicitApproval": true,
+      "timeoutMs": 60000,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "scan_disk 返回的清理计划标识。"
+          },
+          "itemIds": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "计划内勾选的清理项标识。"
+          },
+          "permanentConfirm": {
+            "type": "boolean",
+            "description": "仅当回收站配额不足、且你已确认永久删除安全缓存项时设为 true。"
+          }
+        },
+        "required": ["planId", "itemIds"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

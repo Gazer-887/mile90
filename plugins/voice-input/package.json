@@ -1,0 +1,11 @@
+{
+  "name": "jiushililu-plugin-voice-input",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "九十里路语音输入插件：本地 sherpa-onnx + Silero VAD + SenseVoice，自带分段与标点",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "sherpa-onnx-node": "1.13.8"
+  }
+}
