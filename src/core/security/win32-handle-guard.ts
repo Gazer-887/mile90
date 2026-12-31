@@ -126,9 +126,18 @@ export interface Win32WorkerDiagnostics {
 
 export interface Win32WorkerClientOptions {
   spawnSpec?: () => Win32WorkerSpawnSpec;
-  startupTimeoutMs?: number;
+  startupTimeoutMs?: number | ((spawnIndex: number) => number);
   idleTimeoutMs?: number;
   forceKillDelayMs?: number;
+}
+
+export interface HandleGuardResolutionContext {
+  platform?: NodeJS.Platform;
+  resourcesPath?: string | null;
+  execPath?: string | null;
+  modulePath?: string | null;
+  defaultApp?: boolean;
+  allowBuild?: boolean;
 }
 
 interface PendingRequest {
@@ -196,9 +205,63 @@ function buildMinimalWorkerEnv(): NodeJS.ProcessEnv {
   return env;
 }
 
-function isExistingFile(filePath: string): boolean {
+function normalizeWinPath(p: string): string {
+  return p.replace(/[\\/]+$/, '').toLowerCase();
+}
+
+function hasNonSymlinkEntry(entryPath: string): boolean {
   try {
-    return fs.statSync(filePath).isFile();
+    const st = fs.lstatSync(entryPath);
+    return !st.isSymbolicLink() && (st.isFile() || st.isDirectory());
+  } catch {
+    return false;
+  }
+}
+
+function isTrustedRegularFileUnder(parentDir: string, filePath: string): boolean {
+  try {
+    const lstat = fs.lstatSync(filePath);
+    if (lstat.isSymbolicLink() || !lstat.isFile() || lstat.size <= 0) return false;
+    const parentReal = fs.realpathSync.native(parentDir);
+    const fileReal = fs.realpathSync.native(filePath);
+    const parentNorm = normalizeWinPath(parentReal);
+    const fileNorm = normalizeWinPath(fileReal);
+    if (!fileNorm.startsWith(`${parentNorm}\\`) && !fileNorm.startsWith(`${parentNorm}/`)) {
+      return false;
+    }
+    // 校验 parentDir 到 filePath 之间每一级中间目录均非符号链接/目录联接
+    const resolvedParent = normalizeWinPath(path.resolve(parentDir));
+    let cur = path.dirname(path.resolve(filePath));
+    for (let depth = 0; depth < 16; depth += 1) {
+      const curNorm = normalizeWinPath(cur);
+      if (curNorm === resolvedParent || curNorm === parentNorm) break;
+      const curStat = fs.lstatSync(cur);
+      if (curStat.isSymbolicLink() || !curStat.isDirectory()) return false;
+      const next = path.dirname(cur);
+      if (next === cur) return false;
+      cur = next;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readPeMachineIsAmd64(exePath: string): boolean {
+  try {
+    const fd = fs.openSync(exePath, 'r');
+    try {
+      const header = Buffer.alloc(64);
+      if (fs.readSync(fd, header, 0, 64, 0) < 64) return false;
+      if (header.readUInt16LE(0) !== 0x5a4d) return false;
+      const peOffset = header.readUInt32LE(0x3c);
+      if (peOffset < 64 || peOffset > 1024 * 1024) return false;
+      const pe = Buffer.alloc(6);
+      if (fs.readSync(fd, pe, 0, 6, peOffset) < 6) return false;
+      return pe.readUInt32LE(0) === 0x00004550 && pe.readUInt16LE(4) === 0x8664;
+    } finally {
+      fs.closeSync(fd);
+    }
   } catch {
     return false;
   }
@@ -213,8 +276,14 @@ function isBuiltHandleGuardFresh(repoRoot: string): boolean {
   const exePath = path.join(repoRoot, 'build', 'handle-guard', 'jsll-handle-guard.exe');
   const metaPath = path.join(repoRoot, 'build', 'handle-guard', 'jsll-handle-guard.meta.json');
   try {
-    const exeStat = fs.statSync(exePath);
-    if (!exeStat.isFile() || exeStat.size <= 0) return false;
+    if (
+      !isTrustedRegularFileUnder(repoRoot, sourcePath) ||
+      !isTrustedRegularFileUnder(repoRoot, exePath) ||
+      !isTrustedRegularFileUnder(repoRoot, metaPath)
+    ) {
+      return false;
+    }
+    if (!readPeMachineIsAmd64(exePath)) return false;
     const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as {
       sourceSha256?: unknown;
       exeSha256?: unknown;
@@ -227,111 +296,257 @@ function isBuiltHandleGuardFresh(repoRoot: string): boolean {
   }
 }
 
-function collectSearchSeeds(): string[] {
-  const seeds: string[] = [];
+function getCurrentModulePath(): string | null {
   try {
-    seeds.push(path.dirname(fileURLToPath(import.meta.url)));
+    return fileURLToPath(import.meta.url);
   } catch {
-    // 某些打包上下文没有可用的 import.meta.url
+    return null;
   }
+}
+
+function findAsarParentResourcesDir(modulePath: string | null): string | null {
+  if (!modulePath) return null;
+  let cur = path.dirname(path.resolve(modulePath));
+  for (let depth = 0; depth < 16; depth += 1) {
+    if (path.basename(cur).toLowerCase() === 'app.asar') {
+      return path.dirname(cur);
+    }
+    const parent = path.dirname(cur);
+    if (parent === cur) break;
+    cur = parent;
+  }
+  return null;
+}
+
+function detectPackagedResourcesDir(ctx: HandleGuardResolutionContext): {
+  isPackaged: boolean;
+  resourcesDir: string | null;
+  conflict: boolean;
+} {
+  const candidates: string[] = [];
+  const modulePath = ctx.modulePath !== undefined ? ctx.modulePath : getCurrentModulePath();
+  const resourcesPath =
+    ctx.resourcesPath !== undefined
+      ? ctx.resourcesPath
+      : ((process as NodeJS.Process & { resourcesPath?: string }).resourcesPath ?? null);
+  const execPath = ctx.execPath !== undefined ? ctx.execPath : process.execPath || null;
+  const defaultApp =
+    ctx.defaultApp !== undefined
+      ? ctx.defaultApp
+      : Boolean((process as NodeJS.Process & { defaultApp?: boolean }).defaultApp);
+
+  const asarParent = findAsarParentResourcesDir(modulePath);
+  if (asarParent) {
+    candidates.push(asarParent);
+  }
+
+  if (resourcesPath) {
+    const hasAppAsar = hasNonSymlinkEntry(path.join(resourcesPath, 'app.asar'));
+    const isElectronDevStub =
+      hasNonSymlinkEntry(path.join(resourcesPath, 'default_app.asar')) && !hasAppAsar;
+    if (hasAppAsar || (!defaultApp && !isElectronDevStub)) {
+      candidates.push(resourcesPath);
+    }
+  }
+
+  if (execPath) {
+    const execResources = path.join(path.dirname(path.resolve(execPath)), 'resources');
+    if (hasNonSymlinkEntry(path.join(execResources, 'app.asar'))) {
+      candidates.push(execResources);
+    }
+  }
+
+  if (candidates.length === 0) {
+    return { isPackaged: false, resourcesDir: null, conflict: false };
+  }
+
+  const canonical = candidates.map((dir) => {
+    try {
+      return fs.realpathSync.native(dir);
+    } catch {
+      return path.resolve(dir);
+    }
+  });
+  const firstNorm = normalizeWinPath(canonical[0]!);
+  for (let i = 1; i < canonical.length; i += 1) {
+    if (normalizeWinPath(canonical[i]!) !== firstNorm) {
+      return { isPackaged: true, resourcesDir: null, conflict: true };
+    }
+  }
+  return { isPackaged: true, resourcesDir: canonical[0]!, conflict: false };
+}
+
+const TRUSTED_DEV_MODULE_LAYOUTS: readonly { segments: readonly string[]; levelsUp: number }[] = [
+  { segments: ['src', 'core', 'security'], levelsUp: 3 },
+  { segments: ['out', 'core', 'security'], levelsUp: 3 },
+  { segments: ['out', 'main'], levelsUp: 2 },
+  { segments: ['out', 'cli'], levelsUp: 2 },
+];
+
+function deriveTrustedDevRepoRoot(modulePath: string | null): string | null {
+  if (!modulePath) return null;
+  let moduleReal: string;
   try {
-    seeds.push(process.cwd());
+    moduleReal = fs.realpathSync.native(modulePath);
   } catch {
-    // cwd 不可读时忽略
+    return null;
   }
-  return seeds;
+  const moduleDir = path.dirname(moduleReal);
+  const parts = moduleDir
+    .split(/[\\/]+/)
+    .filter(Boolean)
+    .map((s) => s.toLowerCase());
+  for (const layout of TRUSTED_DEV_MODULE_LAYOUTS) {
+    if (parts.length < layout.segments.length) continue;
+    const tail = parts.slice(parts.length - layout.segments.length);
+    if (!layout.segments.every((seg, idx) => tail[idx] === seg)) continue;
+    let candidate = moduleDir;
+    for (let i = 0; i < layout.levelsUp; i += 1) {
+      candidate = path.dirname(candidate);
+    }
+    let repoReal: string;
+    try {
+      repoReal = fs.realpathSync.native(candidate);
+    } catch {
+      continue;
+    }
+    const pkgPath = path.join(repoReal, 'package.json');
+    const sourcePath = path.join(repoReal, 'resources', 'handle-guard', 'handle-guard.cs');
+    const buildScript = path.join(repoReal, 'scripts', 'build', 'build-handle-guard.mjs');
+    if (
+      !isTrustedRegularFileUnder(repoReal, pkgPath) ||
+      !isTrustedRegularFileUnder(repoReal, sourcePath) ||
+      !isTrustedRegularFileUnder(repoReal, buildScript)
+    ) {
+      continue;
+    }
+    try {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { name?: unknown };
+      if (pkg.name !== 'jiushililu') continue;
+    } catch {
+      continue;
+    }
+    return repoReal;
+  }
+  return null;
+}
+
+function resolveHandleGuardExecutableFromContext(ctx: HandleGuardResolutionContext): string {
+  const platform = ctx.platform ?? process.platform;
+  if (platform !== 'win32') {
+    throw unsupported('Win32HandleGuard 仅适用于 Windows 平台');
+  }
+
+  const packaged = detectPackagedResourcesDir(ctx);
+  if (packaged.isPackaged) {
+    if (packaged.conflict || !packaged.resourcesDir) {
+      throw unsupported(
+        '正式安装资源目录归属冲突，拒绝加载 Windows 原生句柄守护程序（拒绝降级为无锁写入）',
+      );
+    }
+    const candidate = path.join(packaged.resourcesDir, 'handle-guard', 'jsll-handle-guard.exe');
+    if (
+      isTrustedRegularFileUnder(packaged.resourcesDir, candidate) &&
+      readPeMachineIsAmd64(candidate)
+    ) {
+      return fs.realpathSync.native(candidate);
+    }
+    throw unsupported(
+      '正式安装目录缺少可信的 Windows 原生句柄守护程序 jsll-handle-guard.exe（拒绝从当前工作目录查找或降级为无锁写入）',
+    );
+  }
+
+  const modulePath = ctx.modulePath !== undefined ? ctx.modulePath : getCurrentModulePath();
+  const repoRoot = deriveTrustedDevRepoRoot(modulePath);
+  if (!repoRoot) {
+    throw unsupported(
+      '未确认受信任的正式安装目录或开发源码根目录，拒绝加载未验证的 Windows 原生句柄守护程序（拒绝静默降级为无锁写入）',
+    );
+  }
+
+  const builtExe = path.join(repoRoot, 'build', 'handle-guard', 'jsll-handle-guard.exe');
+  if (isBuiltHandleGuardFresh(repoRoot)) {
+    return fs.realpathSync.native(builtExe);
+  }
+
+  if (ctx.allowBuild === false) {
+    throw unsupported(
+      'Windows 原生句柄守护程序缺失或与源码哈希不一致（拒绝使用未核验产物，拒绝降级为无锁写入）',
+    );
+  }
+
+  const buildScript = path.join(repoRoot, 'scripts', 'build', 'build-handle-guard.mjs');
+  const buildRes = spawnSync(process.execPath, [buildScript, '--quiet'], {
+    cwd: repoRoot,
+    stdio: 'pipe',
+    windowsHide: true,
+    timeout: 60_000,
+    env: {
+      ...process.env,
+      ELECTRON_RUN_AS_NODE: '1',
+    },
+  });
+  if (isBuiltHandleGuardFresh(repoRoot)) {
+    return fs.realpathSync.native(builtExe);
+  }
+  const errTail = redactDiagnosticText(
+    buildRes.error?.message ||
+      (typeof buildRes.stderr === 'string'
+        ? buildRes.stderr
+        : Buffer.isBuffer(buildRes.stderr)
+          ? buildRes.stderr.toString('utf8')
+          : ''),
+  );
+  throw unsupported(
+    'Windows 原生句柄守护程序编译或一致性校验失败（拒绝静默降级为无锁写入）',
+    errTail,
+  );
 }
 
 /**
  * 解析受信任的 Windows 原生句柄守护程序（jsll-handle-guard.exe）。
- * 优先级：打包应用 resources/ -> 已安装 CLI 同级 resources/ -> app.asar 相邻 resources/
- * -> 仓库 build/handle-guard/（与 handle-guard.cs 源码哈希核对，过期则懒编译一次）-> 独立编译测试目录。
- * 不接受外部环境变量覆盖可执行文件路径，避免不可信重定向。
+ * - 正式安装态（桌面应用 / 安装版 CLI）：仅允许加载安装目录 resources/handle-guard/jsll-handle-guard.exe
+ *   （校验非符号链接、目录归属与 x64 PE），缺失或不可信时直接失败，绝不搜索 cwd 或回退开发构建；
+ * - 开发源码态：仅从当前受信任模块自身路径推算工程根（禁止读取 process.cwd() 及任意上级目录），
+ *   校验 package.json 归属与 handle-guard.cs / meta.json / exe SHA-256 一致，过期时在工程根内懒编译并复验；
+ * - 绝不接受外部环境变量覆盖可执行文件路径，绝不接受缺少对应源码的现成 exe。
  */
 export function resolveHandleGuardExecutable(): string {
-  if (process.platform !== 'win32') {
-    throw unsupported('Win32HandleGuard 仅适用于 Windows 平台');
+  return resolveHandleGuardExecutableFromContext({});
+}
+
+export function resolveHandleGuardExecutableWithContextForTest(
+  ctx: HandleGuardResolutionContext,
+): string {
+  return resolveHandleGuardExecutableFromContext(ctx);
+}
+
+let testExecutableOverride: string | null = null;
+
+/**
+ * 仅供独立隔离测试（如独立编译的裸 CLI 顶层 await 测试）注入已构建的原生守护程序路径。
+ * 与正式解析入口严格隔离：正式安装环境调用将直接拒绝，且仍校验非符号链接与 x64 PE。
+ */
+export function configureWin32HandleGuardExecutableForTest(exePath: string | null): void {
+  if (exePath === null) {
+    testExecutableOverride = null;
+    defaultWorker.dispose();
+    return;
   }
-
-  const resourcesPath = (process as NodeJS.Process & { resourcesPath?: string }).resourcesPath;
-  if (resourcesPath) {
-    const packaged = path.join(resourcesPath, 'handle-guard', 'jsll-handle-guard.exe');
-    if (isExistingFile(packaged)) {
-      return packaged;
-    }
+  const packaged = detectPackagedResourcesDir({});
+  if (packaged.isPackaged) {
+    throw unsupported('正式安装环境禁止使用测试入口覆盖 Windows 原生句柄守护程序');
   }
-
-  if (process.execPath) {
-    const execSibling = path.join(
-      path.dirname(process.execPath),
-      'resources',
-      'handle-guard',
-      'jsll-handle-guard.exe',
-    );
-    if (isExistingFile(execSibling)) {
-      return execSibling;
-    }
+  const resolved = path.resolve(exePath);
+  if (!path.isAbsolute(exePath)) {
+    throw validationError('测试注入的句柄守护程序路径必须是绝对路径');
   }
-
-  const seeds = collectSearchSeeds();
-  for (const seed of seeds) {
-    let dir = path.resolve(seed);
-    for (let depth = 0; depth < 12; depth += 1) {
-      if (path.basename(dir).toLowerCase() === 'app.asar') {
-        const asarSibling = path.join(path.dirname(dir), 'handle-guard', 'jsll-handle-guard.exe');
-        if (isExistingFile(asarSibling)) {
-          return asarSibling;
-        }
-      }
-
-      const sourcePath = path.join(dir, 'resources', 'handle-guard', 'handle-guard.cs');
-      const buildScript = path.join(dir, 'scripts', 'build', 'build-handle-guard.mjs');
-      const builtExe = path.join(dir, 'build', 'handle-guard', 'jsll-handle-guard.exe');
-      if (isExistingFile(path.join(dir, 'package.json')) && isExistingFile(sourcePath) && isExistingFile(buildScript)) {
-        if (isBuiltHandleGuardFresh(dir)) {
-          return builtExe;
-        }
-        const buildRes = spawnSync(process.execPath, [buildScript, '--quiet'], {
-          cwd: dir,
-          stdio: 'pipe',
-          windowsHide: true,
-          timeout: 60_000,
-          env: {
-            ...process.env,
-            ELECTRON_RUN_AS_NODE: '1',
-          },
-        });
-        if (buildRes.status === 0 && isExistingFile(builtExe)) {
-          return builtExe;
-        }
-        if (isBuiltHandleGuardFresh(dir)) {
-          return builtExe;
-        }
-        const errTail = redactDiagnosticText(
-          buildRes.error?.message ||
-            (typeof buildRes.stderr === 'string'
-              ? buildRes.stderr
-              : Buffer.isBuffer(buildRes.stderr)
-                ? buildRes.stderr.toString('utf8')
-                : ''),
-        );
-        throw unsupported(
-          'Windows 原生句柄守护程序编译失败（拒绝静默降级为无锁写入）',
-          errTail,
-        );
-      }
-
-      if (!isExistingFile(sourcePath) && isExistingFile(builtExe)) {
-        return builtExe;
-      }
-
-      const parent = path.dirname(dir);
-      if (parent === dir) break;
-      dir = parent;
-    }
+  const lstat = fs.lstatSync(resolved, { throwIfNoEntry: false });
+  if (!lstat || lstat.isSymbolicLink() || !lstat.isFile() || lstat.size <= 0 || !readPeMachineIsAmd64(resolved)) {
+    throw unsupported('测试注入的句柄守护程序不是有效的本地 x64 PE 可执行文件');
   }
-
-  throw unsupported('未找到 Windows 原生文件句柄守护程序 jsll-handle-guard.exe（拒绝静默降级为无锁写入）');
+  testExecutableOverride = fs.realpathSync.native(resolved);
+  defaultWorker.dispose();
 }
 
 export class Win32WorkerClient {
@@ -344,7 +559,7 @@ export class Win32WorkerClient {
   private disposeWhenIdle = false;
 
   private readonly spawnSpecOverride?: () => Win32WorkerSpawnSpec;
-  private readonly startupTimeoutMs: number;
+  private readonly startupTimeoutMs: number | ((spawnIndex: number) => number);
   private readonly idleTimeoutMs: number;
   private readonly forceKillDelayMs: number;
 
@@ -806,9 +1021,22 @@ export class Win32WorkerClient {
     }
   }
 
+  private resolveStartupTimeoutMs(spawnIndex: number): number {
+    return typeof this.startupTimeoutMs === 'function'
+      ? this.startupTimeoutMs(spawnIndex)
+      : this.startupTimeoutMs;
+  }
+
   private resolveSpawnSpec(): Win32WorkerSpawnSpec {
     if (this.spawnSpecOverride) {
       return this.spawnSpecOverride();
+    }
+    if (testExecutableOverride !== null && !detectPackagedResourcesDir({}).isPackaged) {
+      return {
+        command: testExecutableOverride,
+        args: [],
+        env: buildMinimalWorkerEnv(),
+      };
     }
     const exePath = resolveHandleGuardExecutable();
     return {
@@ -896,6 +1124,7 @@ export class Win32WorkerClient {
     child.once('error', (err) => this.handleChildError(state, err));
     child.once('exit', (code, sig) => this.handleChildExit(state, code, sig));
 
+    const startupBudgetMs = this.resolveStartupTimeoutMs(this.spawnCount);
     state.startupTimer = setTimeout(() => {
       state.startupTimer = null;
       if (state.ready || state.disposing || state.terminated) return;
@@ -903,11 +1132,11 @@ export class Win32WorkerClient {
       this.lastStage = 'startup-timeout';
       const elapsedMs = Date.now() - state.startedAtMs;
       const error = makeInternalError(
-        `Windows 原生句柄守护进程启动超时（>${this.startupTimeoutMs}ms，stage=startup, elapsedMs=${elapsedMs}）`,
+        `Windows 原生句柄守护进程启动超时（>${startupBudgetMs}ms，stage=startup, elapsedMs=${elapsedMs}）`,
         redactDiagnosticText(state.stderrTail),
       );
       this.failChild(state, error, true);
-    }, this.startupTimeoutMs);
+    }, startupBudgetMs);
     state.startupTimer.unref?.();
 
     try {
